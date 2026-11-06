@@ -19,7 +19,7 @@
 html {
   max-width: 100%;
   width: 100%;
-  overflow-x: clip;
+  overflow-x: hidden;
 }
 
 /* Smooth scrolling only on desktop with precision pointer, keeping mobile touch 100% free and responsive */

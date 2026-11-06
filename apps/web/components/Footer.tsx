@@ -49,9 +49,9 @@ export function Footer() {
       {/* Delicate Gold Gradient Hairline Top Border */}
       <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#F59E0B] to-transparent" />
 
-      {/* Subtle Warm Atmospheric Glows (Far Off Corners, Zero Text Collision) */}
-      <div className="absolute top-0 right-0 w-80 h-80 bg-amber-200/15 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-red-100/15 rounded-full blur-3xl pointer-events-none -ml-20 -mb-20" />
+      {/* Subtle Warm Atmospheric Glows (Far Off Corners, Fully Contained) */}
+      <div className="absolute top-0 right-0 w-72 h-72 bg-amber-200/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-72 h-72 bg-red-100/15 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative w-full max-w-full px-3.5 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 z-10 overflow-hidden">
         

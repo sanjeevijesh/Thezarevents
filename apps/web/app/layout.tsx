@@ -1,6 +1,12 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { ScrollRevealProvider } from '@/components/ScrollRevealProvider';
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+};
 
 export const metadata: Metadata = {
   title: 'THEZAR – The Stage Is Yours | Multi-District Talent Competition Platform',
@@ -33,7 +39,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="w-full max-w-full overflow-x-clip">
+    <html lang="en" className="w-full max-w-full overflow-x-hidden">
       <body className="min-h-screen flex flex-col antialiased bg-thezar-cream text-thezar-navy w-full max-w-full overflow-x-clip">
         <ScrollRevealProvider>{children}</ScrollRevealProvider>
       </body>
