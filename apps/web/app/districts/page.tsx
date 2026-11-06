@@ -34,7 +34,7 @@ export default function DistrictsPage() {
     <>
       <Navbar />
 
-      <main className="flex-1 bg-[#0A0204] text-white w-full max-w-full overflow-x-hidden">
+      <main className="flex-1 bg-[#0A0204] text-white w-full max-w-full overflow-x-clip">
         {/* =================================================================== */}
         {/* SECTION 1: ROYAL CINEMATIC DISTRICTS HERO WITH STATE MAP BG */}
         {/* =================================================================== */}

@@ -212,7 +212,7 @@ export default function RegisterWizardPage() {
     <>
       <Navbar />
 
-      <main className="flex-1 py-12 px-3.5 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full overflow-x-hidden space-y-8">
+      <main className="flex-1 py-12 px-3.5 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full overflow-x-clip space-y-8">
         {/* Wizard Header */}
         <div className="text-center space-y-3">
           <div className="w-16 h-16 mx-auto rounded-full overflow-hidden p-0.5 bg-gradient-to-tr from-thezar-gold-dark via-thezar-gold to-thezar-gold-light shadow-gold-glow">

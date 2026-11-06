@@ -10,6 +10,9 @@ export function ScrollRevealProvider({ children }: { children: React.ReactNode }
     // Check if browser supports IntersectionObserver
     if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return;
 
+    // On mobile devices (< 768px), keep scrolling 100% native with zero observer lag
+    if (window.innerWidth < 768) return;
+
     // Small delay to allow Next.js hydration
     const timer = setTimeout(() => {
       const targets = document.querySelectorAll<HTMLElement>(
@@ -21,19 +24,17 @@ export function ScrollRevealProvider({ children }: { children: React.ReactNode }
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               entry.target.classList.add('reveal-visible');
-              // Optional: unobserve once revealed for performance
               observer.unobserve(entry.target);
             }
           });
         },
         {
-          threshold: 0.08,
-          rootMargin: '0px 0px -40px 0px',
+          threshold: 0.05,
+          rootMargin: '60px 0px 0px 0px',
         }
       );
 
       targets.forEach((el) => {
-        // Only add reveal-init if not already visible/observed
         if (!el.classList.contains('reveal-visible')) {
           el.classList.add('reveal-init');
           observer.observe(el);
@@ -48,4 +49,3 @@ export function ScrollRevealProvider({ children }: { children: React.ReactNode }
 
   return <>{children}</>;
 }
-

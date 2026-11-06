@@ -33,8 +33,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth overflow-x-hidden w-full max-w-full">
-      <body className="min-h-screen flex flex-col antialiased bg-thezar-cream text-thezar-navy overflow-x-hidden w-full max-w-full">
+    <html lang="en" className="w-full max-w-full overflow-x-clip">
+      <body className="min-h-screen flex flex-col antialiased bg-thezar-cream text-thezar-navy w-full max-w-full overflow-x-clip">
         <ScrollRevealProvider>{children}</ScrollRevealProvider>
       </body>
     </html>

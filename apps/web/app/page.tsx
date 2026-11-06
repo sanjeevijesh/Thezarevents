@@ -72,7 +72,7 @@ export default function HomePage() {
     <>
       <Navbar />
 
-      <main className="flex-1 bg-[#0A0204] w-full max-w-full overflow-x-hidden">
+      <main className="flex-1 bg-[#0A0204] w-full max-w-full overflow-x-clip">
         {/* =================================================================== */}
         {/* SECTION 1: CINEMATIC LIVE STAGE HERO (MATCHING REFERENCE DESIGN) */}
         {/* =================================================================== */}

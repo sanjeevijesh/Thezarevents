@@ -76,7 +76,7 @@ export default function LeaderboardPage() {
     <>
       <Navbar />
 
-      <main className="flex-1 py-16 px-3.5 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full overflow-x-hidden space-y-10">
+      <main className="flex-1 py-16 px-3.5 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full overflow-x-clip space-y-10">
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <span className="text-xs font-bold uppercase tracking-wider text-thezar-gold bg-thezar-charcoal px-3 py-1 rounded-full border border-thezar-gold/30">
             Official Standings
