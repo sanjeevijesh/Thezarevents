@@ -176,11 +176,11 @@ export default function EventsPage() {
     <>
       <Navbar />
 
-      <main className="flex-1 bg-[#0A0204] text-white">
+      <main className="flex-1 bg-[#0A0204] text-white w-full max-w-full overflow-x-hidden">
         {/* =================================================================== */}
         {/* SECTION 1: ROYAL CINEMATIC EVENTS HERO WITH AUDITORIUM STAGE BG */}
         {/* =================================================================== */}
-        <section className="relative pt-20 sm:pt-28 pb-32 sm:pb-40 overflow-hidden bg-[#0A0204] text-white">
+        <section className="relative pt-16 sm:pt-28 pb-28 sm:pb-40 overflow-hidden bg-[#0A0204] text-white w-full max-w-full">
           {/* Majestic Royal Opera Auditorium Background Image */}
           <div className="absolute inset-0 z-0">
             <img
@@ -193,36 +193,36 @@ export default function EventsPage() {
             <div className="absolute inset-0 bg-gradient-to-r from-[#0A0204]/85 via-transparent to-[#0A0204]/85" />
           </div>
 
-          {/* Ambient Lighting & Royal Mesh Radial Gradients */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[550px] bg-gradient-to-b from-amber-500/25 via-red-900/15 to-transparent rounded-full blur-3xl pointer-events-none z-1" />
-          <div className="absolute top-1/4 -right-20 w-96 h-96 bg-amber-400/15 rounded-full blur-3xl pointer-events-none z-1" />
-          <div className="absolute bottom-10 -left-20 w-96 h-96 bg-red-600/20 rounded-full blur-3xl pointer-events-none z-1" />
+          {/* Ambient Lighting & Royal Mesh Radial Gradients (Contained) */}
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] sm:w-[1000px] h-[400px] sm:h-[550px] bg-gradient-to-b from-amber-500/25 via-red-900/15 to-transparent rounded-full blur-3xl pointer-events-none z-1" />
+          <div className="absolute top-1/4 right-0 w-72 sm:w-96 h-72 sm:h-96 bg-amber-400/15 rounded-full blur-3xl pointer-events-none z-1" />
+          <div className="absolute bottom-10 left-0 w-72 sm:w-96 h-72 sm:h-96 bg-red-600/20 rounded-full blur-3xl pointer-events-none z-1" />
 
           {/* Decorative Golden Corner Accents */}
-          <div className="absolute top-6 left-6 w-20 h-20 pointer-events-none opacity-40 hidden sm:block z-1">
+          <div className="absolute top-6 left-6 w-16 sm:w-20 h-16 sm:h-20 pointer-events-none opacity-40 hidden sm:block z-1">
             <svg viewBox="0 0 100 100" fill="none" className="w-full h-full stroke-amber-400">
               <path d="M0 40 L0 0 L40 0" strokeWidth="2" />
               <circle cx="12" cy="12" r="3" fill="#F59E0B" />
             </svg>
           </div>
-          <div className="absolute top-6 right-6 w-20 h-20 pointer-events-none opacity-40 hidden sm:block z-1">
+          <div className="absolute top-6 right-6 w-16 sm:w-20 h-16 sm:h-20 pointer-events-none opacity-40 hidden sm:block z-1">
             <svg viewBox="0 0 100 100" fill="none" className="w-full h-full stroke-amber-400">
               <path d="M100 40 L100 0 L60 0" strokeWidth="2" />
               <circle cx="88" cy="12" r="3" fill="#F59E0B" />
             </svg>
           </div>
 
-          <div className="relative z-10 w-full px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 space-y-10">
+          <div className="relative z-10 w-full max-w-full px-3.5 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 space-y-8 sm:space-y-10">
             {/* Top Pill & Headline */}
-            <div className="text-center max-w-4xl mx-auto space-y-4">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-950/80 via-red-950/80 to-amber-950/80 border border-amber-400/40 shadow-gold-glow">
-                <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-                <span className="text-[11px] font-mono font-bold tracking-[0.25em] text-amber-300 uppercase">
+            <div className="text-center max-w-4xl mx-auto space-y-3.5 sm:space-y-4">
+              <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-950/80 via-red-950/80 to-amber-950/80 border border-amber-400/40 shadow-gold-glow max-w-full">
+                <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse flex-shrink-0" />
+                <span className="text-[10px] sm:text-[11px] font-mono font-bold tracking-wider sm:tracking-[0.25em] text-amber-300 uppercase break-all sm:break-normal">
                   OFFICIAL 2026 CALENDAR • 38 DISTRICT ARENAS
                 </span>
               </div>
 
-              <h1 className="text-4xl sm:text-6xl font-black font-serif tracking-tight text-white leading-tight uppercase">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-serif tracking-tight text-white leading-tight uppercase break-words">
                 STATEWIDE COMPETITION <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 font-heading">
                   ROYAL STAGE FIXTURES
@@ -242,20 +242,20 @@ export default function EventsPage() {
             </div>
 
             {/* 4 Hero Highlight Metrics */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-6xl mx-auto pt-4">
-              <div className="p-4 rounded-2xl bg-white/5 border border-amber-400/25 backdrop-blur-md text-center space-y-1 hover:border-amber-400/50 transition-all">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-6xl mx-auto pt-2 sm:pt-4">
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-white/5 border border-amber-400/25 backdrop-blur-md text-center space-y-1 hover:border-amber-400/50 transition-all">
                 <div className="text-2xl sm:text-3xl font-black font-serif text-amber-300">38</div>
                 <div className="text-[10px] sm:text-xs font-bold text-gray-300 uppercase tracking-wider">Districts Represented</div>
               </div>
-              <div className="p-4 rounded-2xl bg-white/5 border border-amber-400/25 backdrop-blur-md text-center space-y-1 hover:border-amber-400/50 transition-all">
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-white/5 border border-amber-400/25 backdrop-blur-md text-center space-y-1 hover:border-amber-400/50 transition-all">
                 <div className="text-2xl sm:text-3xl font-black font-serif text-amber-300">TVL</div>
                 <div className="text-[10px] sm:text-xs font-bold text-gray-300 uppercase tracking-wider">Pilot: Tirunelveli Auditions</div>
               </div>
-              <div className="p-4 rounded-2xl bg-white/5 border border-amber-400/25 backdrop-blur-md text-center space-y-1 hover:border-amber-400/50 transition-all">
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-white/5 border border-amber-400/25 backdrop-blur-md text-center space-y-1 hover:border-amber-400/50 transition-all">
                 <div className="text-2xl sm:text-3xl font-black font-serif text-amber-300">100%</div>
                 <div className="text-[10px] sm:text-xs font-bold text-gray-300 uppercase tracking-wider">Digital QR Gate Verification</div>
               </div>
-              <div className="p-4 rounded-2xl bg-gradient-to-r from-red-950/60 via-amber-950/60 to-red-950/60 border border-amber-400/40 backdrop-blur-md text-center space-y-1">
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-red-950/60 via-amber-950/60 to-red-950/60 border border-amber-400/40 backdrop-blur-md text-center space-y-1">
                 <div className="text-2xl sm:text-3xl font-black font-serif text-yellow-300">1 VILLA</div>
                 <div className="text-[10px] sm:text-xs font-bold text-amber-200 uppercase tracking-wider">Chennai Grand Finale Prize</div>
               </div>
@@ -281,32 +281,32 @@ export default function EventsPage() {
         {/* =================================================================== */}
         {/* SECTION 2: LUXURY IVORY FIXTURES & INTERACTIVE FILTER ENGINE */}
         {/* =================================================================== */}
-        <section className="relative py-20 sm:py-24 pb-28 sm:pb-36 bg-[#FAF8F5] text-[#1A0508] w-full px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 border-t border-amber-200/40">
-          <div className="space-y-12">
+        <section className="relative py-14 sm:py-24 pb-20 sm:pb-36 bg-[#FAF8F5] text-[#1A0508] w-full max-w-full px-3.5 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 border-t border-amber-200/40 overflow-hidden">
+          <div className="space-y-8 sm:space-y-12 max-w-full">
             
             {/* Filter and Search Control Bar */}
-            <div className="p-5 sm:p-7 rounded-3xl bg-white border border-amber-200/80 shadow-md space-y-5">
-              <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+            <div className="p-4 sm:p-7 rounded-2xl sm:rounded-3xl bg-white border border-amber-200/80 shadow-md space-y-4 sm:space-y-5 max-w-full overflow-hidden">
+              <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 sm:gap-4">
                 
                 {/* Search Box */}
-                <div className="relative flex-1">
+                <div className="relative flex-1 min-w-0">
                   <Search className="w-4 h-4 text-amber-700 absolute left-4 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     placeholder="Search by district (e.g. Tirunelveli), venue, or event name..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-11 pr-4 py-3 text-xs sm:text-sm rounded-2xl border border-gray-200 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-200/60 bg-[#FAF8F5]/60 min-h-[46px]"
+                    className="w-full pl-11 pr-4 py-3 text-xs sm:text-sm rounded-xl sm:rounded-2xl border border-gray-200 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-200/60 bg-[#FAF8F5]/60 min-h-[44px]"
                   />
                 </div>
 
                 {/* Zone Selector */}
-                <div className="flex items-center gap-2">
-                  <Filter className="w-4 h-4 text-amber-700 hidden sm:block" />
+                <div className="flex items-center gap-2 min-w-0">
+                  <Filter className="w-4 h-4 text-amber-700 hidden sm:block flex-shrink-0" />
                   <select
                     value={selectedZone}
                     onChange={(e) => setSelectedZone(e.target.value)}
-                    className="px-4 py-3 rounded-2xl border border-gray-200 text-xs sm:text-sm font-semibold text-gray-700 bg-white focus:outline-none focus:border-amber-500 cursor-pointer min-h-[46px]"
+                    className="w-full lg:w-auto px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl border border-gray-200 text-xs sm:text-sm font-semibold text-gray-700 bg-white focus:outline-none focus:border-amber-500 cursor-pointer min-h-[44px]"
                   >
                     <option value="all">All Regional Zones (38 Districts)</option>
                     <option value="South Zone">South Zone (Tirunelveli, Madurai, Tenkasi...)</option>
@@ -317,8 +317,8 @@ export default function EventsPage() {
                 </div>
               </div>
 
-              {/* Category Pills */}
-              <div className="flex items-center gap-2 sm:gap-2.5 overflow-x-auto pb-1 pt-1 scrollbar-none">
+              {/* Category Pills (Touch scroll with min-w-0 to prevent flex expansion) */}
+              <div className="w-full min-w-0 max-w-full flex items-center gap-2 sm:gap-2.5 overflow-x-auto pb-1 pt-1 scrollbar-none">
                 <button
                   onClick={() => setSelectedCategory('all')}
                   className={`px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
@@ -515,8 +515,8 @@ export default function EventsPage() {
         {/* =================================================================== */}
         {/* SECTION 3: AUDITION DAY PROTOCOL – 4 STAGE PROCESS */}
         {/* =================================================================== */}
-        <section className="relative py-24 pb-28 sm:pb-36 bg-[#0E0204] text-white w-full px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 border-t border-amber-500/30">
-          <div className="space-y-16">
+        <section className="relative py-16 sm:py-24 pb-20 sm:pb-36 bg-[#0E0204] text-white w-full max-w-full px-3.5 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 border-t border-amber-500/30 overflow-hidden">
+          <div className="space-y-12 sm:space-y-16 max-w-full">
             
             <div className="text-center max-w-3xl mx-auto space-y-3">
               <span className="text-xs font-serif font-black uppercase tracking-[0.28em] text-amber-400">

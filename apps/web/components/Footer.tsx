@@ -45,7 +45,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative bg-[#FAF8F5] text-gray-800 border-t-2 border-amber-400/40 pt-16 sm:pt-20 pb-12 overflow-hidden font-sans selection:bg-amber-100 selection:text-amber-900">
+    <footer className="relative bg-[#FAF8F5] text-gray-800 border-t-2 border-amber-400/40 pt-16 sm:pt-20 pb-12 overflow-hidden w-full max-w-full font-sans selection:bg-amber-100 selection:text-amber-900">
       {/* Delicate Gold Gradient Hairline Top Border */}
       <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#F59E0B] to-transparent" />
 
@@ -53,7 +53,7 @@ export function Footer() {
       <div className="absolute top-0 right-0 w-80 h-80 bg-amber-200/15 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
       <div className="absolute bottom-0 left-0 w-80 h-80 bg-red-100/15 rounded-full blur-3xl pointer-events-none -ml-20 -mb-20" />
 
-      <div className="relative w-full px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 z-10">
+      <div className="relative w-full max-w-full px-3.5 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 z-10 overflow-hidden">
         
         {/* =================================================================== */}
         {/* LUXURY ROYAL CREST & STATS HEADER STRIP */}

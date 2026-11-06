@@ -23,23 +23,23 @@ export function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 text-gray-900 shadow-sm transition-all">
-      <div className="w-full px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20">
-        <div className="flex items-center justify-between h-16 sm:h-18">
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 text-gray-900 shadow-sm transition-all w-full max-w-full overflow-hidden">
+      <div className="w-full max-w-full px-3 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20">
+        <div className="flex items-center justify-between h-16 sm:h-18 gap-2">
           {/* Brand Logo & Name (Matching Reference Design) */}
-          <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group py-1 flex-shrink-0">
-            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden p-0.5 bg-gradient-to-tr from-thezar-gold-dark via-thezar-gold to-thezar-gold-light shadow-sm flex-shrink-0 group-hover:scale-105 transition-transform duration-300">
+          <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group py-1 min-w-0 flex-shrink">
+            <div className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-full overflow-hidden p-0.5 bg-gradient-to-tr from-thezar-gold-dark via-thezar-gold to-thezar-gold-light shadow-sm flex-shrink-0 group-hover:scale-105 transition-transform duration-300">
               <img
                 src="/logo.png"
                 alt="Thezar Events Official Logo"
                 className="w-full h-full object-cover rounded-full"
               />
             </div>
-            <div className="flex items-center gap-1.5 font-heading">
-              <span className="text-base sm:text-lg font-black tracking-wider text-gray-950 uppercase">
+            <div className="flex items-center gap-1 font-heading min-w-0">
+              <span className="text-xs sm:text-base font-black tracking-wider text-gray-950 uppercase truncate">
                 THEZAR EVENTS
               </span>
-              <span className="text-base sm:text-lg font-black tracking-wider text-[#991B1B]">
+              <span className="text-xs sm:text-base font-black tracking-wider text-[#991B1B] flex-shrink-0">
                 2026
               </span>
             </div>
@@ -83,16 +83,16 @@ export function Navbar() {
           </div>
 
           {/* Mobile ONLY Hamburger Button */}
-          <div className="md:hidden flex items-center gap-2">
+          <div className="md:hidden flex items-center gap-1.5 flex-shrink-0">
             <Link
               href="/contestant/register"
-              className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#991B1B] text-white shadow-sm"
+              className="px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#991B1B] text-white shadow-sm whitespace-nowrap"
             >
               Register
             </Link>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-gray-700 hover:text-black hover:bg-gray-100 transition-all min-w-[40px] min-h-[40px] flex items-center justify-center"
+              className="p-1.5 rounded-lg text-gray-700 hover:text-black hover:bg-gray-100 transition-all min-w-[36px] min-h-[36px] flex items-center justify-center cursor-pointer"
               aria-label="Toggle Navigation Menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}

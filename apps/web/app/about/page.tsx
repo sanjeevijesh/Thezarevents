@@ -61,7 +61,7 @@ export default function AboutPage() {
     <>
       <Navbar />
 
-      <main className="flex-1 bg-[#0A0204] text-white">
+      <main className="flex-1 bg-[#0A0204] text-white w-full max-w-full overflow-x-hidden">
         {/* =================================================================== */}
         {/* SECTION 1: CINEMATIC ROYAL VELVET HERO WITH AWARDS GALA STAGE BG */}
         {/* =================================================================== */}

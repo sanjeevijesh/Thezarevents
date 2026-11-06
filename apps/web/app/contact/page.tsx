@@ -56,7 +56,7 @@ export default function ContactPage() {
     <>
       <Navbar />
 
-      <main className="flex-1 bg-[#0A0204] text-white">
+      <main className="flex-1 bg-[#0A0204] text-white w-full max-w-full overflow-x-hidden">
         {/* =================================================================== */}
         {/* SECTION 1: ROYAL SECRETARIAT HERO WITH GRAND HALL BG */}
         {/* =================================================================== */}

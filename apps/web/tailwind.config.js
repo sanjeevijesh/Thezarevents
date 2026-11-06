@@ -29,9 +29,11 @@ module.exports = {
         },
       },
       fontFamily: {
-        heading: ['Cinzel', 'Playfair Display', 'Poppins', 'serif'],
-        serif: ['Playfair Display', 'Cinzel', 'serif'],
-        body: ['Inter', 'sans-serif'],
+        sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        heading: ['Outfit', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        serif: ['Outfit', 'Plus Jakarta Sans', '-apple-system', 'sans-serif'],
+        body: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        display: ['Outfit', '-apple-system', 'sans-serif'],
       },
       boxShadow: {
         'gold-glow': '0 0 35px -5px rgba(212, 175, 55, 0.45)',

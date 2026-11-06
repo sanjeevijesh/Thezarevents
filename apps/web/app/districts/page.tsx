@@ -34,11 +34,11 @@ export default function DistrictsPage() {
     <>
       <Navbar />
 
-      <main className="flex-1 bg-[#0A0204] text-white">
+      <main className="flex-1 bg-[#0A0204] text-white w-full max-w-full overflow-x-hidden">
         {/* =================================================================== */}
         {/* SECTION 1: ROYAL CINEMATIC DISTRICTS HERO WITH STATE MAP BG */}
         {/* =================================================================== */}
-        <section className="relative pt-20 sm:pt-28 pb-32 sm:pb-40 overflow-hidden bg-[#0A0204] text-white">
+        <section className="relative pt-16 sm:pt-28 pb-28 sm:pb-40 overflow-hidden bg-[#0A0204] text-white w-full max-w-full">
           {/* Majestic Tamil Nadu Twilight Constellation Background Image */}
           <div className="absolute inset-0 z-0">
             <img
@@ -51,31 +51,31 @@ export default function DistrictsPage() {
             <div className="absolute inset-0 bg-gradient-to-r from-[#0A0204]/85 via-transparent to-[#0A0204]/85" />
           </div>
 
-          {/* Ambient Lighting & Royal Mesh Radial Gradients */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[550px] bg-gradient-to-b from-amber-500/25 via-red-900/15 to-transparent rounded-full blur-3xl pointer-events-none z-1" />
-          <div className="absolute top-1/4 -right-20 w-96 h-96 bg-amber-400/15 rounded-full blur-3xl pointer-events-none z-1" />
-          <div className="absolute bottom-10 -left-20 w-96 h-96 bg-red-600/20 rounded-full blur-3xl pointer-events-none z-1" />
+          {/* Ambient Lighting & Royal Mesh Radial Gradients (Contained) */}
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] sm:w-[1000px] h-[400px] sm:h-[550px] bg-gradient-to-b from-amber-500/25 via-red-900/15 to-transparent rounded-full blur-3xl pointer-events-none z-1" />
+          <div className="absolute top-1/4 right-0 w-72 sm:w-96 h-72 sm:h-96 bg-amber-400/15 rounded-full blur-3xl pointer-events-none z-1" />
+          <div className="absolute bottom-10 left-0 w-72 sm:w-96 h-72 sm:h-96 bg-red-600/20 rounded-full blur-3xl pointer-events-none z-1" />
 
           {/* Decorative Golden Corner Accents */}
-          <div className="absolute top-6 left-6 w-20 h-20 pointer-events-none opacity-40 hidden sm:block z-1">
+          <div className="absolute top-6 left-6 w-16 sm:w-20 h-16 sm:h-20 pointer-events-none opacity-40 hidden sm:block z-1">
             <svg viewBox="0 0 100 100" fill="none" className="w-full h-full stroke-amber-400">
               <path d="M0 40 L0 0 L40 0" strokeWidth="2" />
               <circle cx="12" cy="12" r="3" fill="#F59E0B" />
             </svg>
           </div>
-          <div className="absolute top-6 right-6 w-20 h-20 pointer-events-none opacity-40 hidden sm:block z-1">
+          <div className="absolute top-6 right-6 w-16 sm:w-20 h-16 sm:h-20 pointer-events-none opacity-40 hidden sm:block z-1">
             <svg viewBox="0 0 100 100" fill="none" className="w-full h-full stroke-amber-400">
               <path d="M100 40 L100 0 L60 0" strokeWidth="2" />
               <circle cx="88" cy="12" r="3" fill="#F59E0B" />
             </svg>
           </div>
 
-          <div className="relative z-10 w-full px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 space-y-10">
+          <div className="relative z-10 w-full max-w-full px-3.5 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 space-y-8 sm:space-y-10">
             {/* Top Pill & Headline */}
-            <div className="text-center max-w-4xl mx-auto space-y-4">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-950/80 via-red-950/80 to-amber-950/80 border border-amber-400/40 shadow-gold-glow">
-                <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-                <span className="text-[11px] font-mono font-bold tracking-[0.25em] text-amber-300 uppercase">
+            <div className="text-center max-w-4xl mx-auto space-y-3.5 sm:space-y-4">
+              <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-950/80 via-red-950/80 to-amber-950/80 border border-amber-400/40 shadow-gold-glow max-w-full">
+                <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse flex-shrink-0" />
+                <span className="text-[10px] sm:text-[11px] font-mono font-bold tracking-wider sm:tracking-[0.25em] text-amber-300 uppercase break-all sm:break-normal">
                   STATEWIDE REPRESENTATION • ALL 38 DISTRICTS
                 </span>
               </div>
@@ -139,27 +139,27 @@ export default function DistrictsPage() {
         {/* =================================================================== */}
         {/* SECTION 2: LUXURY IVORY DISTRICT EXPLORER & INTERACTIVE SEARCH */}
         {/* =================================================================== */}
-        <section className="relative py-20 sm:py-24 pb-28 sm:pb-36 bg-[#FAF8F5] text-[#1A0508] w-full px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 border-t border-amber-200/40">
-          <div className="space-y-12">
+        <section className="relative py-14 sm:py-24 pb-20 sm:pb-36 bg-[#FAF8F5] text-[#1A0508] w-full max-w-full px-3.5 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 border-t border-amber-200/40 overflow-hidden">
+          <div className="space-y-8 sm:space-y-12 max-w-full">
             
             {/* Filter and Search Control Bar */}
-            <div className="p-5 sm:p-7 rounded-3xl bg-white border border-amber-200/80 shadow-md space-y-5">
-              <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+            <div className="p-4 sm:p-7 rounded-2xl sm:rounded-3xl bg-white border border-amber-200/80 shadow-md space-y-4 sm:space-y-5 max-w-full overflow-hidden">
+              <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 sm:gap-4">
                 
                 {/* Search Box */}
-                <div className="relative flex-1">
+                <div className="relative flex-1 min-w-0">
                   <Search className="w-4 h-4 text-amber-700 absolute left-4 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     placeholder="Search by district name, code (e.g. TVL, CHE, MDU), or HQ..."
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    className="w-full pl-11 pr-4 py-3 text-xs sm:text-sm rounded-2xl border border-gray-200 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-200/60 bg-[#FAF8F5]/60 min-h-[46px]"
+                    className="w-full pl-11 pr-4 py-3 text-xs sm:text-sm rounded-xl sm:rounded-2xl border border-gray-200 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-200/60 bg-[#FAF8F5]/60 min-h-[44px]"
                   />
                 </div>
 
-                {/* Zone Selector Chips */}
-                <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+                {/* Zone Selector Chips (w-full min-w-0 max-w-full to prevent flex expansion) */}
+                <div className="w-full md:w-auto min-w-0 max-w-full flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
                   {['ALL', 'South', 'North', 'West', 'Central'].map((zone) => (
                     <button
                       key={zone}
