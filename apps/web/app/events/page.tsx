@@ -17,6 +17,7 @@ import {
   Users,
   ShieldCheck,
   Flame,
+  Utensils,
   Music,
   ArrowRight,
   Download,
@@ -32,8 +33,9 @@ import {
 interface EventItem {
   id: string;
   title: string;
+  tamilTitle?: string;
   category: string;
-  categoryKey: 'cooking' | 'singing' | 'dancing' | 'special' | 'all';
+  categoryKey: 'traditional' | 'chettinad' | 'virundhu' | 'millets' | 'all';
   district: string;
   districtCode: string;
   zone: string;
@@ -52,8 +54,8 @@ const allEvents: EventItem[] = [
   {
     id: 'evt-tvl-01',
     title: 'Tirunelveli Culinary Auditions – Batch A',
-    category: 'Culinary Arts & Cooking',
-    categoryKey: 'cooking',
+    category: 'Traditional Heritage Cooking',
+    categoryKey: 'traditional',
     district: 'Tirunelveli',
     districtCode: 'TVL',
     zone: 'South Zone',
@@ -70,8 +72,8 @@ const allEvents: EventItem[] = [
   {
     id: 'evt-tvl-02',
     title: 'Tirunelveli Culinary Auditions – Batch B',
-    category: 'Culinary Arts & Cooking',
-    categoryKey: 'cooking',
+    category: 'Chettinad & Regional Delicacies',
+    categoryKey: 'chettinad',
     district: 'Tirunelveli',
     districtCode: 'TVL',
     zone: 'South Zone',
@@ -87,9 +89,9 @@ const allEvents: EventItem[] = [
   },
   {
     id: 'evt-mdu-01',
-    title: 'Madurai Regional Culinary & Traditional Heritage Showcase',
-    category: 'Culinary Arts & Cooking',
-    categoryKey: 'cooking',
+    title: 'Madurai Regional Heritage Showcase & Kari Feast',
+    category: 'Grand Festive Feast & Biryani',
+    categoryKey: 'virundhu',
     district: 'Madurai',
     districtCode: 'MDU',
     zone: 'South Zone',
@@ -104,13 +106,13 @@ const allEvents: EventItem[] = [
   },
   {
     id: 'evt-cbe-01',
-    title: 'Kongu Regional Dance & Choreography Trials',
-    category: 'Dance & Choreography',
-    categoryKey: 'dancing',
+    title: 'Coimbatore Kongu Nattu Kozhi & Traditional Flavors',
+    category: 'Chettinad & Regional Delicacies',
+    categoryKey: 'chettinad',
     district: 'Coimbatore',
     districtCode: 'CBE',
     zone: 'West Zone',
-    venue: 'CODISSIA Trade Fair Auditorium Stage',
+    venue: 'CODISSIA Trade Fair Arena – Master Kitchen Hall',
     address: 'GV Fair Grounds, Avinashi Road, Coimbatore 641014',
     date: 'April 18, 2026',
     dateBadge: { day: '18', month: 'APR', year: '2026' },
@@ -121,13 +123,13 @@ const allEvents: EventItem[] = [
   },
   {
     id: 'evt-trc-01',
-    title: 'Central Tamil Nadu Classical & Folk Vocal Championship',
-    category: 'Vocal Music & Singing',
-    categoryKey: 'singing',
+    title: 'Trichy Kaveri Delta Chola Virundhu & Millets Challenge',
+    category: 'Millets, Wellness & Sweets',
+    categoryKey: 'millets',
     district: 'Tiruchirappalli',
     districtCode: 'TRC',
     zone: 'Central Zone',
-    venue: 'Kalaignar Memorial Arts Auditorium',
+    venue: 'Kalaignar Memorial Arts Auditorium Kitchen Complex',
     address: 'Cantonment Main Road, Trichy 620001',
     date: 'May 23, 2026',
     dateBadge: { day: '23', month: 'MAY', year: '2026' },
@@ -139,12 +141,12 @@ const allEvents: EventItem[] = [
   {
     id: 'evt-che-grand',
     title: 'THEZAR 2026 Mega Grand Finale – State Championship',
-    category: 'All Categories (State Finals)',
+    category: 'Grand Finale Arena (All Tracks)',
     categoryKey: 'all',
     district: 'Chennai',
     districtCode: 'CHE',
     zone: 'North Zone',
-    venue: 'Jawaharlal Nehru Indoor Stadium & Grand Dome',
+    venue: 'Jawaharlal Nehru Indoor Stadium & Master Kitchen Dome',
     address: 'Sydenhams Road, Periamet, Chennai 600003',
     date: 'December 12, 2026',
     dateBadge: { day: '12', month: 'DEC', year: '2026' },
@@ -176,19 +178,19 @@ export default function EventsPage() {
     <>
       <Navbar />
 
-      <main className="flex-1 bg-[#0A0204] text-white w-full max-w-full overflow-x-clip">
+      <main className="flex-1 bg-[#0A0204] text-white w-full max-w-full">
         {/* =================================================================== */}
         {/* SECTION 1: ROYAL CINEMATIC EVENTS HERO WITH AUDITORIUM STAGE BG */}
         {/* =================================================================== */}
         <section className="relative pt-16 sm:pt-28 pb-28 sm:pb-40 overflow-hidden bg-[#0A0204] text-white w-full max-w-full">
-          {/* Majestic Royal Opera Auditorium Background Image */}
+          {/* Majestic Culinary Championship Stage Background */}
           <div className="absolute inset-0 z-0">
             <img
-              src="/events-hero-stage.jpg"
-              alt="Thezar Royal Grand Stage & Fixtures"
-              className="w-full h-full object-cover object-center brightness-[0.40] contrast-[1.12]"
+              src="/cooking-hero-stage.jpg"
+              alt="Thezar Royal Culinary Stage & Live Cooking Stations"
+              className="w-full h-full object-cover object-center brightness-[0.38] contrast-[1.12]"
             />
-            {/* Cinematic Radial & Linear Vignettes for Royal Contrast */}
+            {/* Cinematic Radial & Linear Vignettes */}
             <div className="absolute inset-0 bg-gradient-to-t from-[#0A0204] via-[#0A0204]/60 to-[#0A0204]/80" />
             <div className="absolute inset-0 bg-gradient-to-r from-[#0A0204]/85 via-transparent to-[#0A0204]/85" />
           </div>
@@ -218,14 +220,14 @@ export default function EventsPage() {
               <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-950/80 via-red-950/80 to-amber-950/80 border border-amber-400/40 shadow-gold-glow max-w-full">
                 <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse flex-shrink-0" />
                 <span className="text-[10px] sm:text-[11px] font-mono font-bold tracking-wider sm:tracking-[0.25em] text-amber-300 uppercase break-all sm:break-normal">
-                  OFFICIAL 2026 CALENDAR • 38 DISTRICT ARENAS
+                  OFFICIAL 2026 CALENDAR • 38 DISTRICT ARENAS • பாரம்பரிய சமையல்
                 </span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-serif tracking-tight text-white leading-tight uppercase break-words">
-                STATEWIDE COMPETITION <br />
+                TAMIL NADU CULINARY LEAGUE <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 font-heading">
-                  ROYAL STAGE FIXTURES
+                  STATEWIDE ARENA FIXTURES 2026
                 </span>
               </h1>
 
@@ -236,8 +238,7 @@ export default function EventsPage() {
               </div>
 
               <p className="text-xs sm:text-sm md:text-base text-gray-300 max-w-2xl mx-auto leading-relaxed font-sans">
-                Explore confirmed reporting dates, venue coordinates, reporting protocols, and jury guidelines
-                for the 2026 season. From the pilot arena in Tirunelveli to the Grand Finale in Chennai.
+                Explore confirmed reporting dates, master culinary workstation venues, jury guidelines, and reporting protocols for the 2026 season — from the Tirunelveli pilot arena to the Chennai Grand Finale.
               </p>
             </div>
 
@@ -245,18 +246,18 @@ export default function EventsPage() {
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-6xl mx-auto pt-2 sm:pt-4">
               <div className="p-3.5 sm:p-4 rounded-2xl bg-white/5 border border-amber-400/25 backdrop-blur-md text-center space-y-1 hover:border-amber-400/50 transition-all">
                 <div className="text-2xl sm:text-3xl font-black font-serif text-amber-300">38</div>
-                <div className="text-[10px] sm:text-xs font-bold text-gray-300 uppercase tracking-wider">Districts Represented</div>
+                <div className="text-[10px] sm:text-xs font-bold text-gray-300 uppercase tracking-wider">District Culinary Arenas</div>
               </div>
               <div className="p-3.5 sm:p-4 rounded-2xl bg-white/5 border border-amber-400/25 backdrop-blur-md text-center space-y-1 hover:border-amber-400/50 transition-all">
                 <div className="text-2xl sm:text-3xl font-black font-serif text-amber-300">TVL</div>
-                <div className="text-[10px] sm:text-xs font-bold text-gray-300 uppercase tracking-wider">Pilot: Tirunelveli Auditions</div>
+                <div className="text-[10px] sm:text-xs font-bold text-gray-300 uppercase tracking-wider">Pilot Audition Arena</div>
               </div>
               <div className="p-3.5 sm:p-4 rounded-2xl bg-white/5 border border-amber-400/25 backdrop-blur-md text-center space-y-1 hover:border-amber-400/50 transition-all">
                 <div className="text-2xl sm:text-3xl font-black font-serif text-amber-300">100%</div>
-                <div className="text-[10px] sm:text-xs font-bold text-gray-300 uppercase tracking-wider">Digital QR Gate Verification</div>
+                <div className="text-[10px] sm:text-xs font-bold text-gray-300 uppercase tracking-wider">Live Cooking Stations</div>
               </div>
               <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-red-950/60 via-amber-950/60 to-red-950/60 border border-amber-400/40 backdrop-blur-md text-center space-y-1">
-                <div className="text-2xl sm:text-3xl font-black font-serif text-yellow-300">1 VILLA</div>
+                <div className="text-2xl sm:text-3xl font-black font-serif text-yellow-300">1 Luxury Villa</div>
                 <div className="text-[10px] sm:text-xs font-bold text-amber-200 uppercase tracking-wider">Chennai Grand Finale Prize</div>
               </div>
             </div>
@@ -317,7 +318,7 @@ export default function EventsPage() {
                 </div>
               </div>
 
-              {/* Category Pills (Touch scroll with min-w-0 to prevent flex expansion) */}
+              {/* Culinary Category Pills (Touch scroll with min-w-0 to prevent flex expansion) */}
               <div className="w-full min-w-0 max-w-full flex items-center gap-2 sm:gap-2.5 overflow-x-auto pb-1 pt-1 scrollbar-none">
                 <button
                   onClick={() => setSelectedCategory('all')}
@@ -327,40 +328,51 @@ export default function EventsPage() {
                       : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                   }`}
                 >
-                  All Disciplines
+                  All Categories
                 </button>
                 <button
-                  onClick={() => setSelectedCategory('cooking')}
+                  onClick={() => setSelectedCategory('traditional')}
                   className={`px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
-                    selectedCategory === 'cooking'
+                    selectedCategory === 'traditional'
                       ? 'bg-[#991B1B] text-white shadow-sm'
                       : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                   }`}
                 >
                   <Flame className="w-3.5 h-3.5 text-amber-500" />
-                  Culinary Arts &amp; Cooking
+                  Traditional Heritage
                 </button>
                 <button
-                  onClick={() => setSelectedCategory('singing')}
+                  onClick={() => setSelectedCategory('chettinad')}
                   className={`px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
-                    selectedCategory === 'singing'
+                    selectedCategory === 'chettinad'
                       ? 'bg-[#991B1B] text-white shadow-sm'
                       : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                   }`}
                 >
-                  <Music className="w-3.5 h-3.5 text-amber-500" />
-                  Carol Fiesta &amp; Vocals
+                  <Utensils className="w-3.5 h-3.5 text-amber-500" />
+                  Chettinad &amp; Regional
                 </button>
                 <button
-                  onClick={() => setSelectedCategory('dancing')}
+                  onClick={() => setSelectedCategory('virundhu')}
                   className={`px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
-                    selectedCategory === 'dancing'
+                    selectedCategory === 'virundhu'
+                      ? 'bg-[#991B1B] text-white shadow-sm'
+                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  }`}
+                >
+                  <Trophy className="w-3.5 h-3.5 text-amber-500" />
+                  Festive Feast &amp; Biryani
+                </button>
+                <button
+                  onClick={() => setSelectedCategory('millets')}
+                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
+                    selectedCategory === 'millets'
                       ? 'bg-[#991B1B] text-white shadow-sm'
                       : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                   }`}
                 >
                   <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                  Dance &amp; Folk Arts
+                  Millets &amp; Sweets
                 </button>
               </div>
             </div>
@@ -555,9 +567,9 @@ export default function EventsPage() {
                   </div>
                 </div>
                 <div className="text-amber-400 font-mono text-xs font-bold">STEP 02 • 09:00 AM</div>
-                <h3 className="text-lg font-serif font-bold text-white">Station &amp; Greenroom Entry</h3>
+                <h3 className="text-lg font-serif font-bold text-white">Live Station Allocation</h3>
                 <p className="text-xs text-gray-300 leading-relaxed">
-                  Receive your workstation number (Culinary) or greenroom prep slot (Dance/Music) with standard safety gear provided.
+                  Receive your assigned live cooking station number, induction/gas range, safety apron, and standard prep cookware.
                 </p>
               </div>
 
@@ -646,8 +658,8 @@ export default function EventsPage() {
                 <div className="flex items-start gap-3 p-4 rounded-2xl bg-white border border-amber-200/80 shadow-2xs">
                   <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="font-bold text-sm text-[#1A0508]">Category Specialty Gear</h4>
-                    <p className="text-xs text-gray-600">Special knives/spices (Cooking), traditional costumes (Dance), or instruments (Music).</p>
+                    <h4 className="font-bold text-sm text-[#1A0508]">Signature Spices &amp; Specialty Cookware</h4>
+                    <p className="text-xs text-gray-600">Your signature secret spices, chef knives, traditional mud pots or heirloom cookware, and fresh raw ingredients.</p>
                   </div>
                 </div>
               </div>

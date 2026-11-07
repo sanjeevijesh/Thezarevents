@@ -56,7 +56,7 @@ export default function ContactPage() {
     <>
       <Navbar />
 
-      <main className="flex-1 bg-[#0A0204] text-white w-full max-w-full overflow-x-clip">
+      <main className="flex-1 bg-[#0A0204] text-white w-full max-w-full">
         {/* =================================================================== */}
         {/* SECTION 1: ROYAL SECRETARIAT HERO WITH GRAND HALL BG */}
         {/* =================================================================== */}
@@ -245,17 +245,17 @@ export default function ContactPage() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-gray-700 block">Competition Category</label>
+                    <label className="text-xs font-bold text-gray-700 block">சமையல் போட்டி பிரிவு (Culinary Category)</label>
                     <select
                       value={formData.category}
                       onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                       className="w-full px-4 py-3 text-xs sm:text-sm rounded-xl border border-gray-200 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-200/60 bg-[#FAF8F5]/60 cursor-pointer"
                     >
-                      <option value="COOKING">Culinary Arts &amp; Cooking (Tirunelveli Pilot Active)</option>
-                      <option value="SINGING">Vocal Music &amp; Carol Fiesta</option>
-                      <option value="DANCING">Classical &amp; Folk Dance</option>
-                      <option value="SPECIAL">Special Traditional &amp; Variety Talents</option>
-                      <option value="GENERAL">General District Query / Sponsorship</option>
+                      <option value="COOKING_TRADITIONAL">பாரம்பரிய நாட்டு சமையல் (Traditional &amp; Heritage Cooking)</option>
+                      <option value="COOKING_CHETTINAD">செட்டிநாடு &amp; கொங்கு ஸ்பெஷல் (Regional Delicacies &amp; Spices)</option>
+                      <option value="COOKING_VIRUNDHU">அறுசுவை விருந்து &amp; பிரியாணி (Grand Feast &amp; Biryani)</option>
+                      <option value="COOKING_MILLETS">சிறு தானியங்கள் &amp; பலகாரங்கள் (Millets &amp; Traditional Sweets)</option>
+                      <option value="GENERAL">பொதுவான விசாரணைகள் (General District Query / Sponsorship)</option>
                     </select>
                   </div>
 

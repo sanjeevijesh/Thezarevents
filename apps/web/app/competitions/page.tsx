@@ -2,56 +2,60 @@ import React from 'react';
 import Link from 'next/link';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
-import { Utensils, Music, Activity, Flame, ChevronRight, CheckCircle2, Calendar } from 'lucide-react';
+import { Utensils, Flame, Sparkles, Trophy, ChevronRight, CheckCircle2, Calendar } from 'lucide-react';
 
 const categories = [
   {
-    title: 'Culinary Arts & Cooking',
+    title: 'Traditional Heritage Cooking',
+    tamilTitle: 'பாரம்பரிய நாட்டு சமையல்',
     slug: 'cooking',
-    code: 'COOKING',
+    code: 'COOKING_TRADITIONAL',
+    icon: Flame,
+    minAge: 14,
+    maxAge: 75,
+    tag: 'Pilot: Tirunelveli Active • நெல்லை ஆடிஷன்',
+    rounds: ['Preliminary Audition', 'Mystery Box Semi-Final', 'District Final', 'Chennai Grand Finale'],
+    criteria: ['Taste & Flavor Harmony (30%)', 'Traditional Authenticity (20%)', 'Presentation & Plating (20%)', 'Hygiene (15%)', 'Time (15%)'],
+    desc: 'Ancestral village recipes, clay pot wood-fire cooking (மண்பானை சமையல்), and secret grandmother spice blends.',
+  },
+  {
+    title: 'Chettinad & Regional Delicacies',
+    tamilTitle: 'செட்டிநாடு & கொங்கு ஸ்பெஷல்',
+    slug: 'chettinad-regional',
+    code: 'COOKING_CHETTINAD',
     icon: Utensils,
     minAge: 14,
     maxAge: 75,
-    tag: 'Pilot: Tirunelveli Active',
-    rounds: ['Preliminary Audition', 'Mystery Box Semi-Final', 'District Final', 'Chennai Grand Finale'],
-    criteria: ['Taste (30%)', 'Presentation (20%)', 'Creativity (20%)', 'Hygiene (15%)', 'Time (15%)'],
-    desc: 'Showcase traditional Tamil recipes, district specialties, innovative twists, and authentic spices.',
+    tag: 'Regional Pride • சுவை சரித்திரம்',
+    rounds: ['District Regional Heats', 'Spice Mastery Round', 'District Final', 'Chennai Grand Finale'],
+    criteria: ['Aroma & Masala Balance (30%)', 'Authentic Recipe Fidelity (25%)', 'Texture & Doneness (25%)', 'Hygiene (20%)'],
+    desc: 'Stone-ground aromatic spice masalas, rich Chettinad curries, Kongu Nattu Kozhi, and coastal seafood masterpieces.',
   },
   {
-    title: 'Dance & Choreography',
-    slug: 'dancing',
-    code: 'DANCING',
-    icon: Activity,
-    minAge: 8,
-    maxAge: 45,
-    tag: 'Season 2026',
-    rounds: ['Solo/Group Video Auditions', 'District Stage Round', 'District Final', 'Grand Finale'],
-    criteria: ['Rhythm & Beat (30%)', 'Choreography (25%)', 'Expressions & Abhinaya (25%)', 'Costume & Stage Presence (20%)'],
-    desc: 'Classical Bharatanatyam, energetic Tamil folk (Karakattam, Oyilattam, Mayilattam), and modern styles.',
+    title: 'Grand Festive Feast & Biryani',
+    tamilTitle: 'அறுசுவை விருந்து & பிரியாணி',
+    slug: 'virundhu-biryani',
+    code: 'COOKING_VIRUNDHU',
+    icon: Trophy,
+    minAge: 14,
+    maxAge: 75,
+    tag: 'Grand Feast • அறுசுவை மேடை',
+    rounds: ['Biryani Audition', 'Banana Leaf Virundhu Semi-Final', 'District Final', 'Chennai Grand Finale'],
+    criteria: ['Rice & Gravy Harmony (30%)', 'Aroma & Presentation (25%)', 'Traditional Virundhu Balance (25%)', 'Time Management (20%)'],
+    desc: 'Banana leaf traditional wedding virundhu, royal Chola feasts, legendary Dindigul & Ambur Seeraga Samba biryani creations.',
   },
   {
-    title: 'Vocal Music & Singing',
-    slug: 'singing',
-    code: 'SINGING',
-    icon: Music,
-    minAge: 10,
-    maxAge: 60,
-    tag: 'Season 2026',
-    rounds: ['Acapella Demo Audition', 'District Accompanied Round', 'District Final', 'Grand Finale'],
-    criteria: ['Pitch & Shruthi (30%)', 'Voice Modulation (25%)', 'Pronunciation & Emotion (25%)', 'Rhythm & Thalam (20%)'],
-    desc: 'Carnatic classical, timeless Tamil film melodies, and heartfelt traditional folk compositions.',
-  },
-  {
-    title: 'Special Talents & Variety',
-    slug: 'special-talents',
-    code: 'SPECIAL',
-    icon: Flame,
-    minAge: 8,
-    maxAge: 80,
-    tag: 'Season 2026',
-    rounds: ['Video Pre-selection', 'Live Safety Audition', 'District Showcase', 'Grand Finale'],
-    criteria: ['Skill Mastery (35%)', 'Originality (25%)', 'Audience Impact (25%)', 'Safety & Execution (15%)'],
-    desc: 'Martial arts (Silambam), classical instruments (Thavil, Nadaswaram, Veena), mimicry, and exceptional arts.',
+    title: 'Millets, Wellness & Traditional Sweets',
+    tamilTitle: 'சிறு தானியங்கள் & பலகாரங்கள்',
+    slug: 'millets-sweets',
+    code: 'COOKING_MILLETS',
+    icon: Sparkles,
+    minAge: 14,
+    maxAge: 75,
+    tag: 'Health & Heritage • ஆரோக்கிய உணவு',
+    rounds: ['Millet Recipe Audition', 'Traditional Sweets Showcase', 'District Final', 'Chennai Grand Finale'],
+    criteria: ['Nutritional Value (30%)', 'Taste & Sweetness Balance (25%)', 'Traditional Technique (25%)', 'Hygiene & Cleanliness (20%)'],
+    desc: 'Health-giving ancient grains (Kambu, Ragi, Thinai), traditional Tamil sweets (Nellai Halwa, Athirasam, Paniyaram), and nutritious snacks.',
   },
 ];
 
@@ -63,11 +67,13 @@ export default function CompetitionsPage() {
       <main className="flex-1 py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <span className="text-xs font-bold uppercase tracking-wider text-thezar-gold bg-thezar-charcoal px-3 py-1 rounded-full border border-thezar-gold/30">
-            Official Categories
+            மாநில சமையல் போட்டி பிரிவுகள் • CULINARY TRACKS
           </span>
-          <h1 className="text-4xl font-extrabold text-thezar-navy">Talent Competitions</h1>
+          <h1 className="text-4xl font-extrabold text-thezar-navy">
+            அறுசுவை சமையல் போட்டிகள் 2026
+          </h1>
           <p className="text-sm text-gray-600">
-            Explore the rules, rounds, judging rubrics, and age eligibility for all approved competition disciplines.
+            தமிழகத்தின் 38 மாவட்டங்களில் நடைபெறும் சமையல் போட்டிகளின் பிரிவுகள், விதிமுறைகள், மற்றும் நடுவர் மதிப்பீட்டு விவரங்கள்.
           </p>
         </div>
 
@@ -89,7 +95,10 @@ export default function CompetitionsPage() {
                     </span>
                   </div>
 
-                  <h2 className="text-2xl font-bold text-thezar-navy">{cat.title}</h2>
+                  <div>
+                    <h2 className="text-2xl font-bold text-thezar-navy">{cat.title}</h2>
+                    <span className="text-xs font-bold text-[#991B1B] block mt-0.5">{cat.tamilTitle}</span>
+                  </div>
                   <p className="text-sm text-gray-600 leading-relaxed">{cat.desc}</p>
 
                   <div className="grid grid-cols-2 gap-3 text-xs pt-2 border-t border-gray-100">

@@ -76,7 +76,7 @@ export default function LeaderboardPage() {
     <>
       <Navbar />
 
-      <main className="flex-1 py-16 px-3.5 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full overflow-x-clip space-y-10">
+      <main className="flex-1 py-16 px-3.5 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full space-y-10">
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <span className="text-xs font-bold uppercase tracking-wider text-thezar-gold bg-thezar-charcoal px-3 py-1 rounded-full border border-thezar-gold/30">
             Official Standings
@@ -90,16 +90,16 @@ export default function LeaderboardPage() {
         {/* Filter Controls Bar */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-5 bg-white rounded-2xl shadow-card-elevated border border-gray-100">
           <div>
-            <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5">Category</label>
+            <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5">சமையல் பிரிவு (Category)</label>
             <select
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
               className="w-full p-2.5 rounded-lg border border-gray-200 text-sm font-semibold text-thezar-navy focus:outline-none focus:border-thezar-gold"
             >
-              <option value="cooking">Culinary Arts (Cooking)</option>
-              <option value="dancing">Dance & Choreography</option>
-              <option value="singing">Vocal Music & Singing</option>
-              <option value="special">Special Talents</option>
+              <option value="traditional">பாரம்பரிய நாட்டு சமையல் (Traditional)</option>
+              <option value="chettinad">செட்டிநாடு &amp; கொங்கு ஸ்பெஷல் (Regional)</option>
+              <option value="virundhu">அறுசுவை விருந்து &amp; பிரியாணி (Grand Feast)</option>
+              <option value="millets">சிறு தானியங்கள் &amp; பலகாரங்கள் (Millets &amp; Sweets)</option>
             </select>
           </div>
 

@@ -83,19 +83,20 @@ export default async function DistrictDetailPage({ params }: { params: Promise<{
 
             <div className="p-6 bg-white rounded-xl shadow-card-elevated border border-gray-100 space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-gray-300 bg-thezar-charcoal px-2.5 py-0.5 rounded">
-                  Dance & Music
+                <span className="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded border border-amber-200">
+                  Festive Feast &amp; Biryani
                 </span>
                 <span className="text-xs text-amber-600 font-semibold">
-                  Upcoming Season
+                  Round 2: Semi-Finals
                 </span>
               </div>
-              <h3 className="font-bold text-thezar-navy text-lg">{district.name} Performing Arts Tour</h3>
+              <h3 className="font-bold text-thezar-navy text-lg">{district.name} Virundhu &amp; Biryani Challenge</h3>
               <p className="text-xs text-gray-500 leading-relaxed">
-                Bharatanatyam, Tamil folk dance, and vocal competitions following the cooking pilot.
+                Traditional banana leaf feast and regional biryani authentic spice challenges. Top qualifiers advance to State Arena.
               </p>
               <div className="text-xs text-gray-600 space-y-1 pt-2 border-t border-gray-100">
-                <p><strong>Status:</strong> Pre-registration opening soon</p>
+                <p><strong>Status:</strong> Preliminary qualifiers advance to this round</p>
+                <p><strong>Focus:</strong> Taste, aroma balance, and banana leaf presentation</p>
               </div>
             </div>
           </div>

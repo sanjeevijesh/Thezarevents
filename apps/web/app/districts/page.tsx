@@ -34,7 +34,7 @@ export default function DistrictsPage() {
     <>
       <Navbar />
 
-      <main className="flex-1 bg-[#0A0204] text-white w-full max-w-full overflow-x-clip">
+      <main className="flex-1 bg-[#0A0204] text-white w-full max-w-full">
         {/* =================================================================== */}
         {/* SECTION 1: ROYAL CINEMATIC DISTRICTS HERO WITH STATE MAP BG */}
         {/* =================================================================== */}
@@ -76,14 +76,14 @@ export default function DistrictsPage() {
               <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-950/80 via-red-950/80 to-amber-950/80 border border-amber-400/40 shadow-gold-glow max-w-full">
                 <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse flex-shrink-0" />
                 <span className="text-[10px] sm:text-[11px] font-mono font-bold tracking-wider sm:tracking-[0.25em] text-amber-300 uppercase break-all sm:break-normal">
-                  STATEWIDE REPRESENTATION • ALL 38 DISTRICTS
+                  STATEWIDE REPRESENTATION • 38 DISTRICTS • பாரம்பரிய சமையல்
                 </span>
               </div>
 
               <h1 className="text-4xl sm:text-6xl font-black font-serif tracking-tight text-white leading-tight uppercase">
-                ONE UNIFIED STAGE <br />
+                ALL 38 DISTRICTS OF TAMIL NADU <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 font-heading">
-                  38 DISTRICT ARENAS
+                  STATEWIDE CULINARY NETWORK
                 </span>
               </h1>
 
@@ -94,8 +94,7 @@ export default function DistrictsPage() {
               </div>
 
               <p className="text-xs sm:text-sm md:text-base text-gray-300 max-w-2xl mx-auto leading-relaxed font-sans">
-                From Kanniyakumari in the deep south to Tiruvallur in the north. Explore your home district,
-                assigned auditoriums, local audition fixtures, and verified coordinator desks.
+                From Kanniyakumari in the south to Tiruvallur in the north. Explore your home district culinary arena, regional cuisine specialties, assigned venues, and audition registration dates.
               </p>
             </div>
 

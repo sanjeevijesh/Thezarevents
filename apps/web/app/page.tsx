@@ -27,91 +27,100 @@ import { TAMIL_NADU_DISTRICTS } from '@thezar/shared';
 export default function HomePage() {
   const categories = [
     {
-      title: 'Culinary Arts & Cooking',
-      slug: 'cooking',
-      desc: 'Heritage Tamil culinary artistry, authentic regional spice mastery, and live gastronomy battles.',
-      icon: Utensils,
-      badge: 'Pilot: Tirunelveli Active',
-      stat: 'Preliminary Auditions Open',
-    },
-    {
-      title: 'Dance & Choreography',
-      slug: 'dancing',
-      desc: 'Classical Bharatanatyam, explosive folk arts (Karakattam, Oyilattam), and contemporary fusion.',
-      icon: Activity,
-      badge: 'Season 2026',
-      stat: 'Solo, Duo & Troupes',
-    },
-    {
-      title: 'Vocal Music & Singing',
-      slug: 'singing',
-      desc: 'Soulful Carnatic ragas, classic Tamil cinema melodies, and traditional village folk music.',
-      icon: Music,
-      badge: 'Season 2026',
-      stat: 'Acapella & Accompanied',
-    },
-    {
-      title: 'Special Talents & Variety',
-      slug: 'special-talents',
-      desc: 'Silambam martial arts, classical Nadaswaram/Thavil, mimicry, juggling, and exceptional acts.',
+      title: 'Traditional Heritage Cooking',
+      tamilTitle: 'பாரம்பரிய நாட்டு சமையல்',
+      slug: 'traditional',
+      desc: 'Ancient ancestral recipes, clay pot wood-fire cooking (மண்பானை சமையல்), secret grandmother spice blends, and authentic village flavors.',
       icon: Flame,
-      badge: 'Season 2026',
-      stat: 'Traditional Cultural Acts',
+      badge: 'Pilot: Tirunelveli Active • நெல்லை ஆடிஷன்',
+      stat: 'Authentic Village Recipes',
+    },
+    {
+      title: 'Chettinad & Regional Delicacies',
+      tamilTitle: 'செட்டிநாடு & கொங்கு ஸ்பெஷல்',
+      slug: 'chettinad-regional',
+      desc: 'Stone-ground aromatic spice masalas, rich Chettinad curries, Kongu Nattu Kozhi, and coastal seafood masterpieces.',
+      icon: Utensils,
+      badge: 'Regional Pride • சுவை சரித்திரம்',
+      stat: 'Fresh Ground Spices',
+    },
+    {
+      title: 'Grand Festive Feast & Biryani',
+      tamilTitle: 'அறுசுவை விருந்து & பிரியாணி',
+      slug: 'virundhu-biryani',
+      desc: 'Banana leaf traditional wedding virundhu, royal Chola feasts, legendary Dindigul & Ambur Seeraga Samba biryani creations.',
+      icon: Trophy,
+      badge: 'Grand Feast • அறுசுவை மேடை',
+      stat: 'Royal Banquet Plating',
+    },
+    {
+      title: 'Millets, Wellness & Traditional Sweets',
+      tamilTitle: 'சிறு தானியங்கள் & பலகாரங்கள்',
+      slug: 'millets-sweets',
+      desc: 'Health-giving ancient grains (Kambu, Ragi, Thinai), traditional Tamil sweets (Nellai Halwa, Athirasam, Paniyaram), and nutritious snacks.',
+      icon: Sparkles,
+      badge: 'Health & Heritage • ஆரோக்கிய உணவு',
+      stat: 'Heritage Sweets & Millets',
     },
   ];
 
   const journeySteps = [
-    { num: 'I', title: 'Register Online', desc: 'Verify your phone via OTP, select your category and district, and submit your application.' },
-    { num: 'II', title: 'District Verification', desc: 'Assigned coordinators review your residency proof and category eligibility.' },
-    { num: 'III', title: 'Auditions & Heats', desc: 'Scan your digital QR pass at the arena and present your craft before master judges.' },
-    { num: 'IV', title: 'District Finals', desc: 'Top scorers battle for the official District Championship title in your zone.' },
-    { num: 'V', title: 'Chennai Grand Finale', desc: '38 District Champions convene in Chennai to compete for the Grand Trophy & House Prize.' },
+    { num: 'I', title: 'Digital Registration', desc: 'Register with OTP, choose your district and culinary category, and submit your signature dish details.' },
+    { num: 'II', title: 'District Review', desc: 'The district secretariat reviews your regional residency and kitchen safety hygiene compliance.' },
+    { num: 'III', title: 'Live Cooking Auditions', desc: 'Cook live at your assigned district kitchen workstation before our Master Chef jury.' },
+    { num: 'IV', title: 'District Zonal Finals', desc: 'Mystery box ingredient challenges and festive plating decide the District Champion.' },
+    { num: 'V', title: 'Chennai Grand Finale', desc: '38 District Champions compete in Chennai for the Golden Ladle (தங்கக் கரண்டி) & Luxury Villa.' },
   ];
 
   return (
     <>
       <Navbar />
 
-      <main className="flex-1 bg-[#0A0204] w-full max-w-full overflow-x-clip">
+      <main className="flex-1 bg-[#0A0204] w-full max-w-full">
         {/* =================================================================== */}
-        {/* SECTION 1: CINEMATIC LIVE STAGE HERO (MATCHING REFERENCE DESIGN) */}
+        {/* SECTION 1: CINEMATIC LIVE CULINARY STAGE HERO (TAMIL NADU COOKING) */}
         {/* =================================================================== */}
         <section className="relative min-h-[88vh] lg:min-h-[92vh] flex items-center overflow-hidden pt-12 sm:pt-16 pb-24 sm:pb-32 lg:pb-36 bg-[#0C0204] text-white">
-          {/* Background Live Stage Image & Gradient Vignettes */}
+          {/* Background Live Culinary Stage Image & Gradient Vignettes */}
           <div className="absolute inset-0 z-0">
             <img
-              src="/hero-performers.jpg"
-              alt="Thezar Live Stage Performance"
-              className="w-full h-full object-cover object-right lg:object-center brightness-[0.82]"
+              src="/cooking-hero-stage.jpg"
+              alt="Thezar Royal Tamil Nadu Cooking Competition Arena"
+              className="w-full h-full object-cover object-right lg:object-center brightness-[0.85] contrast-[1.08]"
             />
             {/* Deep left-to-right vignette so left content is 100% crystal legible */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0C0204] via-[#0C0204]/95 sm:via-[#0C0204]/85 lg:via-[#0C0204]/70 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0C0204] via-transparent to-black/40" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0C0204] via-[#0C0204]/95 sm:via-[#0C0204]/85 lg:via-[#0C0204]/65 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0C0204] via-transparent to-black/50" />
           </div>
 
           <div className="relative z-10 w-full px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20">
             <div className="max-w-2xl lg:max-w-3xl space-y-5 sm:space-y-6 text-left">
               {/* Eyebrow with animated live pulse */}
-              <div className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-mono font-semibold tracking-[0.2em] uppercase text-gray-300">
-                <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse" />
-                <span>1ST DISTRICT STAGE | TIRUNELVELI | CAROL FIESTA 2026</span>
+              <div className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-mono font-semibold tracking-[0.2em] uppercase text-amber-300 bg-black/60 px-3.5 py-1.5 rounded-full border border-amber-400/40 shadow-sm">
+                <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+                <span>TAMIL NADU 2026 • 38 DISTRICT CULINARY LEAGUE • PILOT: TIRUNELVELI</span>
               </div>
 
-              {/* Main Headline (Exact styling matching reference image) */}
+              {/* Main Headline */}
               <div className="space-y-3">
                 <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08] text-white uppercase font-heading">
-                  STATEWIDE TALENT <br />
-                  SHOWCASE <span className="text-[#E11D48] sm:text-[#F43F5E]">PLATFORM</span> <br />
-                  CHAMPIONSHIP
+                  THE ROYAL TASTE <br />
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 font-heading">
+                    OF TAMIL NADU
+                  </span> <br />
+                  <span className="text-2xl sm:text-4xl lg:text-5xl text-gray-200 font-serif font-bold normal-case tracking-normal block pt-1">
+                    பாரம்பரிய சமையல் பெருவிழா 2026
+                  </span>
                 </h1>
 
-                {/* Red Line Divider */}
-                <div className="w-12 h-1 bg-[#E11D48] rounded-full" />
+                {/* Golden-Red Line Divider */}
+                <div className="w-16 h-1 bg-gradient-to-r from-[#991B1B] via-amber-400 to-transparent rounded-full" />
               </div>
 
               {/* Subtitle */}
               <p className="text-xs sm:text-sm md:text-base text-gray-300 max-w-xl leading-relaxed font-normal">
-                Unleashing &amp; Elevating Extraordinary Talent Across 38 Districts. 1st Live Competition Stage Hosted in Tirunelveli.
+                Discovering Tamil Nadu&apos;s finest home cooks and culinary masters across all 38 districts.
+                Live cooking battles from the Tirunelveli Pilot Arena to the Chennai Grand Finale for the <strong>1 Crore Luxury Villa &amp; Golden Ladle (தங்கக் கரண்டி)</strong>.
               </p>
 
               {/* 2x2 Feature/Info Pill Grid with Gold Outline Circles */}
@@ -119,11 +128,11 @@ export default function HomePage() {
                 {/* Item 1 */}
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-amber-400/80 bg-amber-400/10 flex items-center justify-center flex-shrink-0 text-amber-300 shadow-sm">
-                    <Trophy className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-amber-300" />
+                    <Flame className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-amber-300" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-xs sm:text-sm text-white leading-tight">Tirunelveli Stage</h3>
-                    <span className="text-[11px] sm:text-xs text-gray-400 block mt-0.5">Dec 12, 2026 • 09:00 AM</span>
+                    <h3 className="font-bold text-xs sm:text-sm text-white leading-tight">Tirunelveli Pilot Arena</h3>
+                    <span className="text-[11px] sm:text-xs text-amber-300/90 block mt-0.5">Feb 20-21, 2026 • 09:00 AM</span>
                   </div>
                 </div>
 
@@ -133,30 +142,30 @@ export default function HomePage() {
                     <MapPin className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-amber-300" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-xs sm:text-sm text-white leading-tight">Tirunelveli District</h3>
-                    <span className="text-[11px] sm:text-xs text-gray-400 block mt-0.5">District Arena Hall</span>
+                    <h3 className="font-bold text-xs sm:text-sm text-white leading-tight">38 District Arenas</h3>
+                    <span className="text-[11px] sm:text-xs text-gray-400 block mt-0.5">Live Cooking Workstations</span>
                   </div>
                 </div>
 
                 {/* Item 3 */}
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-amber-400/80 bg-amber-400/10 flex items-center justify-center flex-shrink-0 text-amber-300 shadow-sm">
-                    <Users className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-amber-300" />
+                    <Utensils className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-amber-300" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-xs sm:text-sm text-white leading-tight">Carol Fiesta Tracks</h3>
-                    <span className="text-[11px] sm:text-xs text-gray-400 block mt-0.5">Singing • Choirs • Dance</span>
+                    <h3 className="font-bold text-xs sm:text-sm text-white leading-tight">Master Chef Jury Panel</h3>
+                    <span className="text-[11px] sm:text-xs text-gray-400 block mt-0.5">Taste • Authenticity • Technique</span>
                   </div>
                 </div>
 
                 {/* Item 4 */}
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-amber-400/80 bg-amber-400/10 flex items-center justify-center flex-shrink-0 text-amber-300 shadow-sm">
-                    <Sparkles className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-amber-300" />
+                    <Trophy className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-amber-300" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-xs sm:text-sm text-white leading-tight">Statewide League</h3>
-                    <span className="text-[11px] sm:text-xs text-gray-400 block mt-0.5">Solo &amp; Group Championships</span>
+                    <h3 className="font-bold text-xs sm:text-sm text-white leading-tight">Chennai Grand Finale</h3>
+                    <span className="text-[11px] sm:text-xs text-amber-300/90 block mt-0.5">Villa &amp; Golden Ladle (தங்கக் கரண்டி)</span>
                   </div>
                 </div>
               </div>
@@ -174,7 +183,7 @@ export default function HomePage() {
                   href="/events"
                   className="px-7 sm:px-8 py-3 sm:py-3.5 rounded-full font-bold text-xs sm:text-sm uppercase tracking-wider border border-white/20 bg-black/40 hover:bg-black/60 text-white transition-all flex items-center justify-center gap-2"
                 >
-                  EXPLORE EVENTS
+                  VIEW EVENT FIXTURES
                 </Link>
               </div>
             </div>
@@ -207,28 +216,24 @@ export default function HomePage() {
               <div className="space-y-6">
                 <div className="inline-flex items-center gap-2 text-thezar-crimson-light text-xs font-bold uppercase tracking-[0.2em] font-serif bg-amber-50 px-3.5 py-1.5 rounded-full border border-thezar-gold/30">
                   <Award className="w-4 h-4 text-thezar-gold" />
-                  The Cultural Mission
+                  CULINARY MISSION • பாரம்பரிய சுவை
                 </div>
                 <h2 className="text-3xl sm:text-5xl font-extrabold text-[#1A0508] font-heading leading-tight">
-                  Empowering Grassroots Talent Across Tamil Nadu
+                  Bringing Tamil Nadu’s Timeless Culinary Heritage to the World Stage
                 </h2>
                 <div className="h-1 w-20 bg-gradient-to-r from-thezar-gold via-thezar-crimson-light to-transparent" />
                 <p className="text-gray-600 leading-relaxed text-sm sm:text-base">
-                  Tamil Nadu possesses centuries of culinary genius, breathtaking classical and folk dance traditions,
-                  soul-stirring Carnatic and folk melodies, and ancient martial arts. Too often, talented individuals in
-                  district towns never receive the grand statewide spotlight they merit.
+                  Tamil Nadu’s culinary heritage spans millennia — from the complex spice balances of Chettinad and Kongunadu festive banquets to the delicate coconut sodhi of Tirunelveli and the royal Seeraga Samba biryanis of the south.
                 </p>
                 <p className="text-gray-600 leading-relaxed text-sm sm:text-base">
-                  <strong className="text-thezar-crimson-dark">THEZAR EVENTS</strong> unites all 38 districts onto one
-                  transparent digital competition ecosystem. From independent jury scorecards and sealed evaluations to
-                  live control room operations, every contestant steps onto an equal, world-class stage.
+                  <strong className="text-thezar-crimson-dark">THEZAR Culinary League</strong> unites passionate home cooks, traditional recipe custodians, and master chefs from all 38 districts onto a single verified digital stage. Every round is scored transparently on live workstations with verified master juries.
                 </p>
                 <div className="pt-2">
                   <Link
                     href="/about"
                     className="inline-flex items-center gap-2 text-sm font-bold text-thezar-crimson-dark hover:text-thezar-gold transition-colors"
                   >
-                    Read full founding vision &amp; team <ChevronRight className="w-4 h-4 text-thezar-gold" />
+                    Read Our Official Charter <ChevronRight className="w-4 h-4 text-thezar-gold" />
                   </Link>
                 </div>
               </div>
@@ -239,9 +244,9 @@ export default function HomePage() {
                   <div className="w-12 h-12 rounded-xl gold-gradient flex items-center justify-center text-thezar-crimson-dark shadow-sm">
                     <ShieldCheck className="w-6 h-6" />
                   </div>
-                  <h3 className="font-bold text-[#1A0508] font-heading text-base">Strict Fair Play</h3>
+                  <h3 className="font-bold text-[#1A0508] font-heading text-base">Transparent Jury Scoring</h3>
                   <p className="text-xs text-gray-600 leading-relaxed">
-                    Judges submit sealed scorecards independently; scores are calculated via weighted rubrics.
+                    Independent evaluation across taste, aroma balance, visual plating, and traditional authenticity.
                   </p>
                 </div>
 
@@ -249,9 +254,9 @@ export default function HomePage() {
                   <div className="w-12 h-12 rounded-xl gold-gradient flex items-center justify-center text-thezar-crimson-dark shadow-sm">
                     <MapPin className="w-6 h-6" />
                   </div>
-                  <h3 className="font-bold text-[#1A0508] font-heading text-base">All 38 Districts</h3>
+                  <h3 className="font-bold text-[#1A0508] font-heading text-base">38 District Live Arenas</h3>
                   <p className="text-xs text-gray-600 leading-relaxed">
-                    Local auditions and verified district coordinators ensure accessible preliminary participation.
+                    Dedicated live kitchen workstations and local district secretariats across Tamil Nadu.
                   </p>
                 </div>
 
@@ -259,9 +264,9 @@ export default function HomePage() {
                   <div className="w-12 h-12 rounded-xl gold-gradient flex items-center justify-center text-thezar-crimson-dark shadow-sm">
                     <Home className="w-6 h-6" />
                   </div>
-                  <h3 className="font-bold text-[#1A0508] font-heading text-base">Grand House Prize</h3>
+                  <h3 className="font-bold text-[#1A0508] font-heading text-base">Luxury Villa &amp; Golden Ladle</h3>
                   <p className="text-xs text-gray-600 leading-relaxed">
-                    The statewide grand finale champion stands to be awarded a luxury residential home.
+                    A ₹1 Crore Luxury Residential Villa in Chennai and the Golden Ladle (தங்கக் கரண்டி) for the State Champion.
                   </p>
                 </div>
 
@@ -269,9 +274,9 @@ export default function HomePage() {
                   <div className="w-12 h-12 rounded-xl gold-gradient flex items-center justify-center text-thezar-crimson-dark shadow-sm">
                     <Users className="w-6 h-6" />
                   </div>
-                  <h3 className="font-bold text-[#1A0508] font-heading text-base">Digital QR Passes</h3>
+                  <h3 className="font-bold text-[#1A0508] font-heading text-base">Digital QR Kitchen Pass</h3>
                   <p className="text-xs text-gray-600 leading-relaxed">
-                    Instant check-in via cryptographic QR tokens eliminates paper queues and duplicate entries.
+                    Instant digital QR gate pass on your phone for direct kitchen workstation access without queues.
                   </p>
                 </div>
               </div>
@@ -295,19 +300,19 @@ export default function HomePage() {
         </section>
 
         {/* =================================================================== */}
-        {/* SECTION 3: ROYAL VELVET CRIMSON GALA – TALENT DISCIPLINES (DARK) */}
+        {/* SECTION 3: ROYAL VELVET CRIMSON GALA – CULINARY CATEGORIES (DARK) */}
         {/* =================================================================== */}
         <section className="relative py-24 pb-28 sm:pb-36 w-full px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 space-y-14">
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <span className="text-thezar-gold text-xs font-bold uppercase tracking-[0.25em] font-serif">
-              Royal Competitions
+              CULINARY TRACKS • அறுசுவை பிரிவுகள் 2026
             </span>
             <h2 className="text-3xl sm:text-5xl font-extrabold font-heading text-white">
-              Official Talent Categories
+              Official Competition Tracks
             </h2>
             <div className="h-0.5 w-24 bg-gradient-to-r from-transparent via-thezar-gold to-transparent mx-auto mt-2" />
             <p className="text-xs sm:text-sm text-gray-400 max-w-xl mx-auto pt-2">
-              Each discipline is governed by expert jury panels, weighted scoring rubrics, and independent score verification.
+              Four prestigious culinary categories celebrating authenticity, technique, secret grandmother masalas, and grand presentation.
             </p>
           </div>
 
@@ -326,19 +331,24 @@ export default function HomePage() {
                     <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-thezar-gold bg-thezar-gold/15 px-3 py-1 rounded-full border border-thezar-gold/30">
                       {cat.badge}
                     </span>
-                    <h3 className="text-xl font-bold font-heading text-white group-hover:text-thezar-gold transition-colors">
-                      {cat.title}
-                    </h3>
+                    <div>
+                      <h3 className="text-xl font-bold font-heading text-white group-hover:text-thezar-gold transition-colors">
+                        {cat.title}
+                      </h3>
+                      <span className="text-xs text-amber-300 font-bold block mt-0.5">
+                        {cat.tamilTitle}
+                      </span>
+                    </div>
                     <p className="text-xs text-gray-400 leading-relaxed">{cat.desc}</p>
                   </div>
 
                   <div className="pt-6 border-t border-gray-800/80 mt-6 flex items-center justify-between">
-                    <span className="text-[11px] text-gray-500 font-semibold">{cat.stat}</span>
+                    <span className="text-[11px] text-gray-400 font-semibold">{cat.stat}</span>
                     <Link
                       href={`/competitions/${cat.slug}`}
                       className="text-xs font-bold text-thezar-gold hover:underline flex items-center gap-1"
                     >
-                      Rules <ChevronRight className="w-3.5 h-3.5" />
+                      Track Guidelines <ChevronRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
                 </div>
@@ -369,14 +379,14 @@ export default function HomePage() {
           <div className="w-full space-y-16">
             <div className="text-center max-w-2xl mx-auto space-y-3">
               <span className="text-thezar-crimson-light text-xs font-bold uppercase tracking-[0.25em] font-serif">
-                The Path To Glory
+                PATH TO THE CHAMPIONSHIP
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-[#1A0508]">
-                How The Competition Works
+                How the Competition Works
               </h2>
               <div className="h-0.5 w-24 bg-gradient-to-r from-transparent via-thezar-gold to-transparent mx-auto mt-2" />
               <p className="text-xs sm:text-sm text-gray-600">
-                A 5-stage progression model connecting neighborhood talents to Tamil Nadu&apos;s biggest state arena.
+                From local district live heats to the Chennai Grand Finale — a transparent, 5-stage culinary journey.
               </p>
             </div>
 
@@ -476,20 +486,18 @@ export default function HomePage() {
           <div className="p-8 sm:p-14 rounded-3xl bg-gradient-to-r from-[#200206] via-[#38040B] to-[#1A0105] text-white shadow-2xl relative overflow-hidden border-2 border-thezar-gold/40">
             <div className="relative z-10 max-w-2xl space-y-6">
               <span className="inline-block px-3.5 py-1 rounded-full gold-gradient text-thezar-crimson-dark text-[11px] font-black uppercase tracking-widest shadow-gold-glow">
-                Chennai Grand Finale Reward
+                CHENNAI GRAND FINALE • ₹1 CRORE GRAND PRIZE
               </span>
               <h2 className="text-3xl sm:text-5xl font-black font-heading leading-tight">
-                Win A Luxury <span className="gold-text-gradient">Residential Home</span>
+                Win the Championship: <span className="gold-text-gradient">Luxury Villa &amp; Golden Ladle (தங்கக் கரண்டி)</span>
               </h2>
               <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
-                The ultimate statewide champion of Thezar 2026 will be awarded an exclusive residential home,
-                celebrating unprecedented artistic and culinary excellence on Tamil Nadu’s biggest grand stage.
+                The crowned State Culinary Champion of THEZAR 2026 will be awarded a ₹1 Crore Luxury Residential Villa in Chennai along with the historic <strong>Golden Ladle (தங்கக் கரண்டி)</strong> Trophy of Tamil Nadu.
               </p>
               <div className="p-4 bg-black/60 rounded-xl border border-thezar-gold/20 text-xs text-gray-300 space-y-1">
-                <span className="font-bold text-thezar-gold">Official Terms Disclaimer:</span>
+                <span className="font-bold text-thezar-gold">Official Governance:</span>
                 <p className="text-[11px] text-gray-400">
-                  The house grand prize is subject to official competition eligibility rules, registration policy,
-                  regulatory clearances, and prize terms approved by Thezar Events management.
+                  Prize allocation, residency title deeds, and trophy honors are subject to official THEZAR 2026 rules and verified by certified jury scorecards.
                 </p>
               </div>
               <div className="pt-2">
@@ -497,7 +505,7 @@ export default function HomePage() {
                   href="/contestant/register"
                   className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-black text-xs uppercase tracking-widest gold-gradient text-thezar-crimson-dark shadow-gold-glow hover:brightness-110"
                 >
-                  <Sparkles className="w-4 h-4 text-thezar-crimson-dark" /> Start Your Journey Now
+                  <Sparkles className="w-4 h-4 text-thezar-crimson-dark" /> REGISTER FOR SEASON 2026
                 </Link>
               </div>
             </div>
@@ -528,10 +536,10 @@ export default function HomePage() {
             {/* Section Header with Royal Gold & Crimson Accents */}
             <div className="text-center space-y-2.5">
               <span className="text-[10px] font-extrabold uppercase tracking-[0.28em] text-[#B45309] font-serif block">
-                TAMIL NADU STATE CHAMPIONSHIP • KNOWLEDGE BASE
+                FREQUENTLY ASKED QUESTIONS
               </span>
               <h2 className="text-3xl sm:text-4xl font-black font-serif text-thezar-charcoal tracking-tight">
-                Frequently Asked <span className="text-[#991B1B]">Questions</span>
+                Contestant <span className="text-[#991B1B]">Guidelines &amp; FAQ</span>
               </h2>
               <div className="flex items-center justify-center gap-2 pt-1">
                 <div className="h-[1.5px] w-12 bg-gradient-to-r from-transparent to-[#D97706]" />
@@ -552,12 +560,11 @@ export default function HomePage() {
                     </span>
                   </span>
                   <h3 className="font-bold text-[#991B1B] text-base font-serif group-hover:text-red-700 transition-colors">
-                    Who is eligible to participate in THEZAR 2026?
+                    Who is eligible to participate in the competition?
                   </h3>
                 </div>
                 <p className="text-xs sm:text-sm text-gray-600 leading-relaxed pl-11">
-                  Anyone residing in Tamil Nadu meeting the category guidelines (e.g., 14–75 years for Cooking).
-                  Minors under 18 require parental/guardian consent submitted easily via the online registration wizard.
+                  All Tamil Nadu residents aged 14 to 75 — including passionate home cooks, traditional recipe custodians, and self-taught culinary talents — are warmly welcome. No culinary diploma is required; passion, authentic flavor, and cleanliness are what count!
                 </p>
               </div>
 
@@ -570,12 +577,11 @@ export default function HomePage() {
                     </span>
                   </span>
                   <h3 className="font-bold text-[#991B1B] text-base font-serif group-hover:text-red-700 transition-colors">
-                    Is there an application or entry fee?
+                    Is there any registration fee to enter?
                   </h3>
                 </div>
                 <p className="text-xs sm:text-sm text-gray-600 leading-relaxed pl-11">
-                  Registration for the inaugural Tirunelveli Cooking Competition pilot is completely free of charge. Future
-                  category auditions and district events follow subsidized non-profit community pricing.
+                  Registration for the pilot district arena in Tirunelveli and district auditions is 100% free of cost. You can easily register online with your mobile number and OTP.
                 </p>
               </div>
 
@@ -588,12 +594,11 @@ export default function HomePage() {
                     </span>
                   </span>
                   <h3 className="font-bold text-[#991B1B] text-base font-serif group-hover:text-red-700 transition-colors">
-                    How does on-site event check-in work?
+                    What equipment and provisions are provided at the cooking station?
                   </h3>
                 </div>
                 <p className="text-xs sm:text-sm text-gray-600 leading-relaxed pl-11">
-                  Once your application is verified by your District Coordinator, a verified digital QR pass is generated in your
-                  contestant dashboard. Simply present this QR pass at the district arena gates for instant attendance scan.
+                  Each participant is assigned a dedicated live workstation with induction/gas ranges, running water, safety aprons, cutting boards, and basic prep cookware. Contestants bring their own signature spice blends and secret fresh ingredients.
                 </p>
               </div>
 
@@ -606,12 +611,11 @@ export default function HomePage() {
                     </span>
                   </span>
                   <h3 className="font-bold text-[#991B1B] text-base font-serif group-hover:text-red-700 transition-colors">
-                    How are judges appointed and scores locked?
+                    How do the Master Chef judges evaluate contestants?
                   </h3>
                 </div>
                 <p className="text-xs sm:text-sm text-gray-600 leading-relaxed pl-11">
-                  Master chefs and cultural luminaries evaluate candidates independently across standardized criteria.
-                  Once submitted, digital scorecards are locked cryptographically with timestamp verification to guarantee absolute fairness.
+                  Scoring is standardized across 5 key criteria: Taste &amp; Aroma (30%), Traditional Authenticity &amp; Technique (20%), Visual Plating (20%), Kitchen Hygiene &amp; Cleanliness (15%), and Time Management (15%). Scorecards are locked cryptographically.
                 </p>
               </div>
 

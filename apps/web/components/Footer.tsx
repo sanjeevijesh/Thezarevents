@@ -71,36 +71,36 @@ export function Footer() {
               <div>
                 <div className="flex items-center justify-center sm:justify-start gap-2">
                   <span className="text-[10px] font-extrabold uppercase tracking-[0.28em] text-[#B45309] font-serif">
-                    TAMIL NADU STATE CHAMPIONSHIP 2026
+                    TAMIL NADU CULINARY LEAGUE 2026
                   </span>
                   <span className="inline-block w-1.5 h-1.5 rounded-full bg-red-600" />
-                  <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest hidden sm:inline">
-                    STATEWIDE CIRCUIT
+                  <span className="text-[10px] font-bold text-amber-800 uppercase tracking-widest hidden sm:inline">
+                    பாரம்பரிய சமையல் பெருவிழா
                   </span>
                 </div>
                 <h3 className="text-xl sm:text-2xl font-serif font-black tracking-tight text-thezar-charcoal mt-0.5">
-                  THEZAR <span className="text-[#991B1B]">ROYAL STAGE</span> &amp; FESTIVAL
+                  THEZAR <span className="text-[#991B1B]">ROYAL CULINARY</span> ARENA
                 </h3>
               </div>
             </div>
 
-            {/* Right: 4 Prestigious Discipline Badges */}
+            {/* Right: 4 Prestigious Culinary Discipline Badges */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 w-full lg:w-auto">
               <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/80 border border-amber-200/70 shadow-2xs">
                 <Flame className="w-4 h-4 text-amber-600 flex-shrink-0" />
-                <span className="text-[11px] font-bold text-gray-800">Cooking Pilot</span>
+                <span className="text-[11px] font-bold text-gray-800">Clay Pot Heritage</span>
               </div>
               <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/80 border border-amber-200/70 shadow-2xs">
-                <Music className="w-4 h-4 text-[#991B1B] flex-shrink-0" />
-                <span className="text-[11px] font-bold text-gray-800">Carol Fiesta</span>
+                <Sparkles className="w-4 h-4 text-[#991B1B] flex-shrink-0" />
+                <span className="text-[11px] font-bold text-gray-800">Regional Spices</span>
               </div>
               <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/80 border border-amber-200/70 shadow-2xs">
-                <Sparkles className="w-4 h-4 text-amber-500 flex-shrink-0" />
-                <span className="text-[11px] font-bold text-gray-800">State Dance</span>
+                <Award className="w-4 h-4 text-amber-500 flex-shrink-0" />
+                <span className="text-[11px] font-bold text-gray-800">Feast &amp; Biryani</span>
               </div>
               <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-gradient-to-r from-amber-50 to-yellow-100/70 border border-amber-300 shadow-2xs">
                 <Trophy className="w-4 h-4 text-amber-700 flex-shrink-0" />
-                <span className="text-[11px] font-extrabold text-[#78350F]">Chennai Villa</span>
+                <span className="text-[11px] font-extrabold text-[#78350F]">Villa &amp; Golden Ladle</span>
               </div>
             </div>
 
@@ -129,14 +129,14 @@ export function Footer() {
                   THEZAR
                 </span>
                 <span className="text-[10px] tracking-[0.26em] text-[#B45309] uppercase font-bold font-serif block">
-                  STATE YOUTH CHAMPIONSHIP
+                  STATE CULINARY CHAMPIONSHIP 2026
                 </span>
               </div>
             </Link>
 
             <p className="text-xs text-gray-600 leading-relaxed max-w-sm font-sans">
-              Tamil Nadu&apos;s premier multi-district youth talent championship and cultural celebration.
-              Discovering, mentoring, and advancing grassroots artists across all 38 districts to the Grand Finale in Chennai.
+              Tamil Nadu&apos;s premier multi-district culinary championship celebrating generational recipes,
+              authentic spices, and master home cooks advancing across all 38 districts to the Grand Finale in Chennai.
             </p>
 
             <div className="space-y-2.5 pt-3">
@@ -350,18 +350,18 @@ export function Footer() {
         </div>
 
         {/* =================================================================== */}
-        {/* STATEWIDE 38 DISTRICTS MARQUEE TICKER (LUXURY BANNER CARD) */}
+        {/* STATEWIDE 38 DISTRICTS MARQUEE TICKER (LUXURY CULINARY BANNER CARD) */}
         {/* =================================================================== */}
         <div className="my-8 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-amber-50/90 via-white to-amber-50/90 border border-amber-200/80 shadow-2xs text-[11px] uppercase flex flex-col sm:flex-row items-center justify-between gap-3 overflow-hidden">
           <div className="flex items-center gap-2 flex-shrink-0 text-[#B45309] font-black">
             <Sparkles className="w-3.5 h-3.5 text-amber-500 animate-pulse" />
-            <span className="tracking-wider">38 DISTRICTS UNITED:</span>
+            <span className="tracking-wider">38 மாவட்டங்களின் சமையல் கலை:</span>
           </div>
-          <div className="truncate font-serif text-gray-600 tracking-wider text-xs hidden sm:block px-2">
-            TIRUNELVELI • CHENNAI • COIMBATORE • MADURAI • TRICHY • SALEM • THANJAVUR • KANNIYAKUMARI • VELLORE • ERODE • DINDIGUL • CUDDALORE • THOOTHUKUDI • TENKASI
+          <div className="truncate font-sans font-medium text-gray-700 tracking-wider text-xs hidden sm:block px-2">
+            நெல்லை அல்வா &amp; சொதி • மதுரை கறி தோசை • செட்டிநாடு மசாலா • திண்டுக்கல் பிரியாணி • கொங்கு நாட்டு கோழி • தஞ்சை விருந்து
           </div>
           <div className="flex-shrink-0 font-serif font-black text-[#991B1B] text-xs tracking-wider">
-            TAMIL NADU 2026
+            தமிழ்நாடு 2026
           </div>
         </div>
 
@@ -374,7 +374,7 @@ export function Footer() {
           <div className="flex items-center gap-3">
             <div className="px-3.5 py-1.5 rounded-full bg-white border border-amber-300 shadow-2xs text-[11px] font-extrabold text-[#991B1B] flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-[#059669]" />
-              <span>OFFICIAL TALENT LEAGUE</span>
+              <span>OFFICIAL CULINARY LEAGUE</span>
             </div>
             <span className="text-[11px] font-semibold text-gray-600 hidden md:inline">
               100% Transparent Digital Scoring

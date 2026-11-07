@@ -9,25 +9,28 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'THEZAR – The Stage Is Yours | Multi-District Talent Competition Platform',
+  title: 'THEZAR 2026 – தமிழ்நாடு சமையல் பெருவிழா | Grand Tamil Nadu Culinary Championship',
   description:
-    'Discovering the extraordinary talents of Tamil Nadu across all 38 districts. From Tirunelveli cooking pilot to the Chennai Grand Finale.',
+    'Discovering Tamil Nadu’s finest home cooks and traditional culinary masters across all 38 districts. From the Tirunelveli pilot arena to the Chennai Grand Finale for the Luxury Villa & Golden Ladle (தங்கக் கரண்டி).',
   keywords: [
     'Thezar',
-    'Tamil Nadu Talent Competition',
+    'Tamil Nadu Cooking Competition',
+    'தமிழ்நாடு சமையல் போட்டி',
     'Tirunelveli Cooking Competition',
-    'Tamil Nadu Dance',
-    'Tamil Nadu Singing',
+    'பாரம்பரிய சமையல்',
+    'Chettinad Samayal',
+    'Kongunadu Cooking',
     'Chennai Grand Finale',
+    'Thangakkarandi Golden Ladle',
     'thezarevents.com',
   ],
-  authors: [{ name: 'THEZAR Events' }],
+  authors: [{ name: 'THEZAR Culinary Events' }],
   metadataBase: new URL('https://thezarevents.com'),
   openGraph: {
-    title: 'THEZAR – The Stage Is Yours',
-    description: 'Tamil Nadu’s Premier Multi-District Talent Competition Platform.',
+    title: 'THEZAR 2026 – தமிழ்நாடு சமையல் பெருவிழா',
+    description: 'Tamil Nadu’s Premier 38-District Cooking Championship & Culinary Festival.',
     url: 'https://thezarevents.com',
-    siteName: 'THEZAR',
+    siteName: 'THEZAR சமையல்',
     locale: 'en_IN',
     type: 'website',
   },
@@ -39,8 +42,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="w-full max-w-full overflow-x-hidden">
-      <body className="min-h-screen flex flex-col antialiased bg-thezar-cream text-thezar-navy w-full max-w-full overflow-x-clip">
+    <html lang="en" className="w-full max-w-full">
+      <body className="min-h-screen flex flex-col antialiased bg-[#0A0204] text-gray-900 w-full max-w-full">
         <ScrollRevealProvider>{children}</ScrollRevealProvider>
       </body>
     </html>

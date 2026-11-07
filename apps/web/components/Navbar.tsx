@@ -23,37 +23,37 @@ export function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 text-gray-900 shadow-sm transition-all w-full max-w-full overflow-hidden">
-      <div className="w-full max-w-full px-3 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20">
-        <div className="flex items-center justify-between h-16 sm:h-18 gap-2">
-          {/* Brand Logo & Name (Matching Reference Design) */}
-          <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group py-1 min-w-0 flex-shrink">
-            <div className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-full overflow-hidden p-0.5 bg-gradient-to-tr from-thezar-gold-dark via-thezar-gold to-thezar-gold-light shadow-sm flex-shrink-0 group-hover:scale-105 transition-transform duration-300">
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 text-gray-900 shadow-sm transition-all w-full max-w-full">
+      <div className="w-full max-w-full px-3 sm:px-5 md:px-6 lg:px-8 xl:px-12 2xl:px-16">
+        <div className="flex items-center justify-between h-16 sm:h-18 gap-2 md:gap-3">
+          {/* Brand Logo & Name (Always full, never truncated) */}
+          <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group py-1 flex-shrink-0">
+            <div className="relative w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-full overflow-hidden p-0.5 bg-gradient-to-tr from-thezar-gold-dark via-thezar-gold to-thezar-gold-light shadow-sm flex-shrink-0 group-hover:scale-105 transition-transform duration-300">
               <img
                 src="/logo.png"
                 alt="Thezar Events Official Logo"
                 className="w-full h-full object-cover rounded-full"
               />
             </div>
-            <div className="flex items-center gap-1 font-heading min-w-0">
-              <span className="text-xs sm:text-base font-black tracking-wider text-gray-950 uppercase truncate">
-                THEZAR EVENTS
+            <div className="flex items-center gap-1.5 font-heading whitespace-nowrap flex-shrink-0">
+              <span className="text-sm sm:text-base md:text-lg font-black tracking-wider text-gray-950 uppercase whitespace-nowrap">
+                THEZAR
               </span>
-              <span className="text-xs sm:text-base font-black tracking-wider text-[#991B1B] flex-shrink-0">
+              <span className="text-sm sm:text-base md:text-lg font-black tracking-wider text-[#991B1B] whitespace-nowrap flex-shrink-0">
                 2026
               </span>
             </div>
           </Link>
 
-          {/* Desktop Nav Links (Matching Reference Active Pill Design) */}
-          <nav className="hidden md:flex items-center gap-2 lg:gap-3 text-xs font-semibold">
+          {/* Desktop Nav Links */}
+          <nav className="hidden md:flex items-center gap-1 lg:gap-1.5 xl:gap-2 text-xs font-semibold">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`px-3.5 py-1.5 rounded-full transition-all text-xs font-semibold ${
+                  className={`px-2.5 lg:px-3.5 py-1.5 rounded-full transition-all text-xs font-semibold whitespace-nowrap ${
                     isActive
                       ? 'bg-red-50 text-[#991B1B] font-bold shadow-xs'
                       : 'text-gray-600 hover:text-[#991B1B] hover:bg-gray-50'
@@ -66,16 +66,16 @@ export function Navbar() {
           </nav>
 
           {/* Right Action Button: REGISTER NOW → */}
-          <div className="hidden md:flex items-center gap-3 flex-shrink-0">
+          <div className="hidden md:flex items-center gap-2 lg:gap-3 flex-shrink-0">
             <Link
               href="/contestant/login"
-              className="px-3 py-1.5 text-xs font-bold text-gray-600 hover:text-[#991B1B] transition-colors"
+              className="px-2.5 lg:px-3 py-1.5 text-xs font-bold text-gray-600 hover:text-[#991B1B] transition-colors whitespace-nowrap"
             >
               Sign In
             </Link>
             <Link
               href="/contestant/register"
-              className="px-5 sm:px-6 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-[#991B1B] hover:bg-[#B91C1C] text-white shadow-md hover:shadow-red-900/20 transition-all flex items-center gap-1.5"
+              className="px-4 lg:px-6 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-[#991B1B] hover:bg-[#B91C1C] text-white shadow-md hover:shadow-red-900/20 transition-all flex items-center gap-1.5 whitespace-nowrap flex-shrink-0"
             >
               <span>REGISTER NOW</span>
               <ArrowRight className="w-3.5 h-3.5" />

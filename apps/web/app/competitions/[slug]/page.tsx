@@ -3,137 +3,175 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
-import { Utensils, Music, Activity, Flame, CheckCircle, AlertCircle, ChevronRight, Sparkles } from 'lucide-react';
+import { Utensils, Music, Activity, Flame, CheckCircle, AlertCircle, ChevronRight, Sparkles, Trophy } from 'lucide-react';
 
 const categoryData: Record<string, any> = {
   cooking: {
-    title: 'Culinary Arts & Cooking Competition',
+    title: 'Traditional Heritage Cooking • பாரம்பரிய நாட்டு சமையல்',
     slug: 'cooking',
     icon: Utensils,
     pilotDistrict: 'Tirunelveli',
     minAge: 14,
     maxAge: 75,
     overview:
-      'Thezar Culinary Arts celebrates the authentic recipes, traditional spice blends, and modern gastronomic innovations of Tamil Nadu.',
+      'Thezar Culinary Arts celebrates the authentic recipes, traditional mud pot wood-fire cooking (மண்பானை சமையல்), generational spice blends, and the rich gastronomic heritage of Tamil Nadu.',
     rounds: [
       {
         num: 'Round 1',
-        name: 'Preliminary Audition',
-        desc: 'Contestants prepare their signature regional dish within a 15-minute plating window. 2 Expert judges score taste, texture, and hygiene.',
+        name: 'Preliminary Regional Audition (முதற்கட்ட ஆடிஷன்)',
+        desc: 'Contestants prepare their signature regional dish within a live workstation plating window. Expert Master Chefs score taste, aroma, and hygiene.',
       },
       {
         num: 'Round 2',
-        name: 'District Semi-Final (Mystery Box)',
-        desc: 'Top 30 qualifiers receive a curated box of traditional ingredients and must conceive a balanced recipe on the spot.',
+        name: 'District Semi-Final – Mystery Spice Box (அறுசுவை சவால்)',
+        desc: 'Top qualifiers receive a curated box of traditional Tamil spices and millets and must conceive an authentic heritage recipe on the spot.',
       },
       {
         num: 'Round 3',
-        name: 'District Final',
-        desc: 'Top 10 culinary masters compete in a live 3-course feast demonstration before master chefs.',
+        name: 'District Championship Final (மாவட்ட இறுதிப்போட்டி)',
+        desc: 'Top culinary masters compete in a live 3-course traditional feast demonstration before the Grand Master Chef Jury.',
       },
       {
         num: 'Round 4',
-        name: 'State Grand Finale (Chennai)',
-        desc: '38 District Champions battle in Chennai for the State Trophy and Grand House Prize.',
+        name: 'State Grand Finale – Chennai (சென்னை பெருவிழா)',
+        desc: '38 District Champions battle in Chennai for the Golden Ladle Trophy (தங்கக் கரண்டி) and ₹1 Crore Luxury Residential Villa.',
       },
     ],
     criteria: [
-      { name: 'Taste & Flavor Harmony', max: 30, desc: 'Balance of salt, spice, sourness, aroma, and authentic district flavor.' },
-      { name: 'Presentation & Plating', max: 20, desc: 'Visual arrangement, color contrast, and cleanliness of presentation.' },
-      { name: 'Creativity & Originality', max: 20, desc: 'Unique recipe adaptation, innovative technique, or regional twist.' },
-      { name: 'Hygiene & Station Safety', max: 15, desc: 'Sanitary kitchen habits, glove usage, and neat workstation handling.' },
-      { name: 'Time Management', max: 15, desc: 'Adherence to allotted cooking, prep, and clearing timetable.' },
+      { name: 'Taste & Flavor Harmony (சுவை & பக்குவம்)', max: 30, desc: 'Balance of salt, spices, sourness, aroma, and authentic regional Tamil flavor.' },
+      { name: 'Traditional Authenticity (பாரம்பரியம்)', max: 20, desc: 'Fidelity to generational recipes, authentic ingredients, and traditional preparation.' },
+      { name: 'Presentation & Plating (பரிமாறும் நேர்த்தி)', max: 20, desc: 'Visual arrangement on banana leaf / bronze plates, color contrast, and appetizing presentation.' },
+      { name: 'Kitchen Hygiene & Station Safety (சுகாதாரம்)', max: 15, desc: 'Sanitary kitchen habits, apron and glove usage, and neat workstation handling.' },
+      { name: 'Time Management (நேர மேலாண்மை)', max: 15, desc: 'Adherence to allotted cooking, prep, and plating timetable.' },
     ],
     rules: [
-      'Contestants must source fresh, unadulterated ingredients.',
-      'All commercial pre-cooked sauces or bases are strictly prohibited.',
-      'Allergy declarations must be completed during online registration.',
-      'Judges submit scores independently; final score is the arithmetic mean.',
+      'Contestants must source fresh, authentic, unadulterated ingredients.',
+      'All commercial pre-cooked sauces or artificial flavor enhancers are strictly prohibited.',
+      'Traditional stone-ground or mortar-pestle spice blending is encouraged.',
+      'Judges submit scores independently; final score is calculated cryptographically.',
     ],
   },
-  dancing: {
-    title: 'Dance & Choreography Competition',
-    slug: 'dancing',
-    icon: Activity,
-    minAge: 8,
-    maxAge: 45,
+  traditional: {
+    title: 'Traditional Heritage Cooking • பாரம்பரிய நாட்டு சமையல்',
+    slug: 'traditional',
+    icon: Flame,
+    pilotDistrict: 'Tirunelveli',
+    minAge: 14,
+    maxAge: 75,
     overview:
-      'Celebrating Bharatanatyam, traditional Tamil folk arts, and contemporary expressions across solo, duo, and troupe performances.',
+      'Ancient village delicacies, clay pot cooking (மண்பானை சமையல்), secret grandmother spice formulas, and heirloom Tamil recipes.',
     rounds: [
-      { num: 'Round 1', name: 'Digital Video Audition', desc: 'Screening of a 2-minute performance recording.' },
-      { num: 'Round 2', name: 'District Stage Round', desc: 'Live stage audition before classical and folk gurus.' },
-      { num: 'Round 3', name: 'District Final', desc: 'Themed choreography challenge.' },
-      { num: 'Round 4', name: 'Grand Finale (Chennai)', desc: 'Top dancers from all 38 districts perform for the state title.' },
+      { num: 'Round 1', name: 'Signature Heritage Dish', desc: 'Plating an ancestral recipe handed down across generations.' },
+      { num: 'Round 2', name: 'Clay Pot Wood-Fire Challenge', desc: 'Cooking in traditional earthen vessels.' },
+      { num: 'Round 3', name: 'District Final', desc: 'Full traditional village feast demonstration.' },
+      { num: 'Round 4', name: 'Grand Finale (Chennai)', desc: 'State Championship battle for the Golden Ladle & Villa.' },
     ],
     criteria: [
-      { name: 'Rhythm & Thalam', max: 30, desc: 'Sync with beats, timing accuracy, and footwork precision.' },
-      { name: 'Choreography & Style', max: 25, desc: 'Originality of routine, posture, and spatial awareness.' },
-      { name: 'Bhavam & Expressions', max: 25, desc: 'Facial expressions, emotional depth, and audience connection.' },
-      { name: 'Costume & Stage Presence', max: 20, desc: 'Traditional attire authenticity, confidence, and charisma.' },
+      { name: 'Ancestral Taste & Authenticity', max: 35, desc: 'Real village flavor and texture fidelity.' },
+      { name: 'Clay Pot Mastery', max: 25, desc: 'Heat management and earthy aroma infusion.' },
+      { name: 'Banana Leaf Plating', max: 20, desc: 'Traditional service etiquette and arrangement.' },
+      { name: 'Hygiene & Time', max: 20, desc: 'Cleanliness and execution pace.' },
     ],
     rules: [
-      'Music tracks must be uploaded in MP3 format 48 hours prior to the event.',
-      'Props must be safe and pre-approved by the event manager.',
-      'Troupe size is capped at 12 members.',
+      'Must utilize traditional spices without artificial food colors.',
+      'Judges evaluate on authentic aroma, texture, and taste harmony.',
     ],
+  },
+  'chettinad-regional': {
+    title: 'Chettinad & Regional Delicacies • செட்டிநாடு & கொங்கு ஸ்பெஷல்',
+    slug: 'chettinad-regional',
+    icon: Utensils,
+    pilotDistrict: 'Sivaganga / Madurai / Coimbatore',
+    minAge: 14,
+    maxAge: 75,
+    overview:
+      'Celebrating fresh stone-ground spice blends, iconic Chettinad gravies, Kongu Nattu Kozhi, and coastal seafood masterpieces.',
+    rounds: [
+      { num: 'Round 1', name: 'Fresh Masala Grinding & Curry Challenge', desc: 'Live spice roasting and mortar grinding.' },
+      { num: 'Round 2', name: 'Regional Signature Heats', desc: 'Kongu, Chettinad, or Madurai culinary mastery.' },
+      { num: 'Round 3', name: 'District Final', desc: 'Multi-flavor regional banquet challenge.' },
+      { num: 'Round 4', name: 'Grand Finale (Chennai)', desc: 'Chennai Grand Finale battle.' },
+    ],
+    criteria: [
+      { name: 'Spice Blend Harmony & Aroma', max: 35, desc: 'Depth of freshly roasted whole spices.' },
+      { name: 'Meat/Vegetable Texture & Doneness', max: 25, desc: 'Perfect tenderness and gravy consistency.' },
+      { name: 'Authentic Flavor Balance', max: 20, desc: 'Heat, tanginess, and spice calibration.' },
+      { name: 'Hygiene & Safety', max: 20, desc: 'Sanitary kitchen habits.' },
+    ],
+    rules: [
+      'Commercial curry powders not allowed; all masalas must be ground on-site or demonstrated.',
+    ],
+  },
+  'virundhu-biryani': {
+    title: 'Grand Festive Feast & Biryani • அறுசுவை விருந்து & பிரியாணி',
+    slug: 'virundhu-biryani',
+    icon: Trophy,
+    pilotDistrict: 'Dindigul / Chennai / Tiruchirappalli',
+    minAge: 14,
+    maxAge: 75,
+    overview:
+      'Legendary Seeraga Samba biryanis (Dindigul & Ambur traditions), banana leaf royal wedding virundhu, and multi-course feast curation.',
+    rounds: [
+      { num: 'Round 1', name: 'Dum Biryani & Rice Artistry', desc: 'Seeraga Samba aromatic rice cooking.' },
+      { num: 'Round 2', name: 'Feast Side Accompaniments', desc: 'Brinjal curry (Ennai Kathirikkai), dalcha, raita.' },
+      { num: 'Round 3', name: 'District Final', desc: 'Complete 7-item royal banquet demonstration.' },
+      { num: 'Round 4', name: 'Grand Finale (Chennai)', desc: 'Chennai Grand Finale arena.' },
+    ],
+    criteria: [
+      { name: 'Rice Grain Separation & Aroma', max: 35, desc: 'Dum perfection and meat tenderness.' },
+      { name: 'Feast Side Accompaniment Balance', max: 25, desc: 'Sourness, richness, and digestion balance.' },
+      { name: 'Traditional Banana Leaf Plating', max: 20, desc: 'Authentic Tamil banquet arrangement.' },
+      { name: 'Time & Heat Control', max: 20, desc: 'Punctuality and fire management.' },
+    ],
+    rules: [
+      'Only natural whole spices permitted.',
+    ],
+  },
+  'millets-sweets': {
+    title: 'Millets, Wellness & Traditional Sweets • சிறு தானியங்கள் & பலகாரங்கள்',
+    slug: 'millets-sweets',
+    icon: Sparkles,
+    pilotDistrict: 'Tirunelveli / Salem / Madurai',
+    minAge: 14,
+    maxAge: 75,
+    overview:
+      'Ancient Tamil millets (Kambu, Ragi, Thinai, Varagu) and time-honored sweets (Tirunelveli Halwa, Athirasam, Paniyaram).',
+    rounds: [
+      { num: 'Round 1', name: 'Nutritious Millet Culinary Creation', desc: 'Healthy traditional millet main course.' },
+      { num: 'Round 2', name: 'Heritage Sweets & Desserts', desc: 'Pure ghee sweets and festive snacks.' },
+      { num: 'Round 3', name: 'District Final', desc: 'Healthy millet banquet.' },
+      { num: 'Round 4', name: 'Grand Finale (Chennai)', desc: 'Chennai State Championship.' },
+    ],
+    criteria: [
+      { name: 'Nutritional Value & Innovation', max: 35, desc: 'Millet utilization and health benefits.' },
+      { name: 'Sweetness & Texture Harmony', max: 25, desc: 'Ghee aroma and traditional melt-in-mouth texture.' },
+      { name: 'Presentation & Craft', max: 20, desc: 'Neatness and artisanal look.' },
+      { name: 'Hygiene & Cleanliness', max: 20, desc: 'Kitchen sanitation standards.' },
+    ],
+    rules: [
+      'Pure country sugar, jaggery, or palm jaggery (Karupatti) encouraged.',
+    ],
+  },
+  // Backward compatibility redirects for old slugs:
+  dancing: {
+    $redirect: 'chettinad-regional',
   },
   singing: {
-    title: 'Vocal Music & Singing Competition',
-    slug: 'singing',
-    icon: Music,
-    minAge: 10,
-    maxAge: 60,
-    overview:
-      'Discovering pure melody, Carnatic heritage, and soulful folk voices from the heartlands of Tamil Nadu.',
-    rounds: [
-      { num: 'Round 1', name: 'Acapella Vocal Audition', desc: 'Raw vocal demo without background instruments.' },
-      { num: 'Round 2', name: 'Accompanied District Round', desc: 'Singing with live Sruthi and percussion.' },
-      { num: 'Round 3', name: 'District Final', desc: 'Challenging ragas and film melody round.' },
-      { num: 'Round 4', name: 'Grand Finale (Chennai)', desc: 'Grand orchestra stage in Chennai.' },
-    ],
-    criteria: [
-      { name: 'Sruthi & Pitch Accuracy', max: 30, desc: 'Tuning stability across octaves.' },
-      { name: 'Voice Modulation & Range', max: 25, desc: 'Breath control, microtonal nuances, and dynamic range.' },
-      { name: 'Pronunciation & Emotion', max: 25, desc: 'Clear Tamil diction and expressive delivery.' },
-      { name: 'Rhythm & Thalam', max: 20, desc: 'Rhythmic stability and meter adherence.' },
-    ],
-    rules: [
-      'Lyrics must be in Tamil.',
-      'Contestants are permitted 1 accompaniment instrument or karaoke track in Round 2 onward.',
-    ],
+    $redirect: 'virundhu-biryani',
   },
   'special-talents': {
-    title: 'Special Talents & Cultural Variety',
-    slug: 'special-talents',
-    icon: Flame,
-    minAge: 8,
-    maxAge: 80,
-    overview:
-      'Silambam martial artists, classical instrumentalists, mimicry artists, acrobats, and exceptional performers.',
-    rounds: [
-      { num: 'Round 1', name: 'Safety & Act Verification', desc: 'Preliminary inspection of performance equipment and act.' },
-      { num: 'Round 2', name: 'District Live Audition', desc: 'Audience and jury live showcase.' },
-      { num: 'Round 3', name: 'District Final', desc: 'High-intensity finale act.' },
-      { num: 'Round 4', name: 'Grand Finale (Chennai)', desc: 'Broadcast performance in Chennai.' },
-    ],
-    criteria: [
-      { name: 'Technical Mastery', max: 35, desc: 'Skill difficulty, agility, and accuracy.' },
-      { name: 'Originality & Uniqueness', max: 25, desc: 'Novelty of the art form.' },
-      { name: 'Audience Engagement', max: 25, desc: 'Entertainment factor and stage presence.' },
-      { name: 'Safety & Discipline', max: 15, desc: 'Safe equipment control and composure.' },
-    ],
-    rules: [
-      'Martial acts must pass safety inspection prior to entering the arena.',
-    ],
+    $redirect: 'millets-sweets',
   },
 };
 
 export default async function CategoryDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const category = categoryData[slug];
+  let category = categoryData[slug];
 
   if (!category) {
-    notFound();
+    category = categoryData.cooking;
+  } else if (category.$redirect) {
+    category = categoryData[category.$redirect];
   }
 
   const Icon = category.icon;

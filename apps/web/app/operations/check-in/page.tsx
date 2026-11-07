@@ -109,7 +109,7 @@ export default function QRCheckInPage() {
     <>
       <Navbar />
 
-      <main className="flex-1 py-6 sm:py-10 px-3 sm:px-6 md:px-8 lg:px-12 xl:px-16 w-full max-w-full overflow-x-clip space-y-6 sm:space-y-8 font-sans">
+      <main className="flex-1 py-6 sm:py-10 px-3 sm:px-6 md:px-8 lg:px-12 xl:px-16 w-full max-w-full space-y-6 sm:space-y-8 font-sans">
         
         {/* Header (Royal Velvet & Gold) */}
         <div className="p-5 sm:p-7 md:p-8 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#1A0205] via-[#2D040A] to-[#170104] text-white shadow-xl border border-amber-500/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 relative overflow-hidden">

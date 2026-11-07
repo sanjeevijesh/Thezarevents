@@ -61,7 +61,7 @@ export default function AboutPage() {
     <>
       <Navbar />
 
-      <main className="flex-1 bg-[#0A0204] text-white w-full max-w-full overflow-x-clip">
+      <main className="flex-1 bg-[#0A0204] text-white w-full max-w-full">
         {/* =================================================================== */}
         {/* SECTION 1: CINEMATIC ROYAL VELVET HERO WITH AWARDS GALA STAGE BG */}
         {/* =================================================================== */}
@@ -122,9 +122,9 @@ export default function AboutPage() {
               </h1>
               <div className="h-1 w-24 bg-gradient-to-r from-transparent via-thezar-gold to-transparent mx-auto" />
               <p className="text-gray-300 text-sm sm:text-lg max-w-3xl mx-auto leading-relaxed pt-2">
-                THEZAR EVENTS is Tamil Nadu&apos;s definitive multi-district talent competition institution.
-                Spanning all 38 districts from Kanniyakumari to Chennai, we unite grassroots culinary masters,
-                dancers, vocalists, and performing artists onto one fair, transparent, and majestic stage.
+                THEZAR சமையல் திருவிழா (Thezar Culinary League) is Tamil Nadu&apos;s definitive 38-district grand cooking championship.
+                Spanning all 38 districts from Kanniyakumari to Chennai, we celebrate authentic home cooks, parambariya samayal masters,
+                regional spice custodians, and grassroots culinary geniuses on one prestigious state stage.
               </p>
             </div>
 
@@ -133,13 +133,13 @@ export default function AboutPage() {
               <div className="luxury-card p-5 rounded-2xl text-center space-y-1">
                 <span className="text-2xl sm:text-4xl font-black font-heading text-thezar-gold">38</span>
                 <p className="text-[11px] sm:text-xs text-gray-300 font-semibold tracking-wider uppercase">
-                  Districts Covered
+                  மாவட்ட சமையல் களம்
                 </p>
               </div>
               <div className="luxury-card p-5 rounded-2xl text-center space-y-1">
                 <span className="text-2xl sm:text-4xl font-black font-heading text-thezar-gold">4</span>
                 <p className="text-[11px] sm:text-xs text-gray-300 font-semibold tracking-wider uppercase">
-                  Talent Disciplines
+                  அறுசுவை பிரிவுகள் (Tracks)
                 </p>
               </div>
               <div className="luxury-card p-5 rounded-2xl text-center space-y-1">
@@ -244,7 +244,7 @@ export default function AboutPage() {
                         Select District & Register
                       </h3>
                       <p className="text-xs sm:text-sm text-gray-600 leading-relaxed max-w-lg">
-                        Choose your district arena (e.g. Tirunelveli Cooking, Choirs, Dance or Arts)
+                        Choose your district arena (e.g. Tirunelveli Traditional Cooking, Chettinad, or Biryani Feast)
                         &amp; generate your verified digital admission pass.
                       </p>
                     </div>
@@ -343,7 +343,7 @@ export default function AboutPage() {
               <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
                 Traditional entertainment auditions often require traveling to metropolitan centers, standing in
                 chaotic queues without appointment schedules, facing opaque judge criteria, and having zero recourse
-                for verified scoring. Countless master chefs, folk dancers, and traditional vocalists remain undiscovered.
+                for verified scoring. Countless master home cooks, traditional recipe keepers, and culinary talents remain undiscovered.
               </p>
               <ul className="space-y-3 text-xs text-gray-400 border-t border-red-900/30 pt-4">
                 <li className="flex items-start gap-2">
@@ -408,14 +408,14 @@ export default function AboutPage() {
           <div className="w-full space-y-16">
             <div className="text-center max-w-3xl mx-auto space-y-3">
               <span className="text-thezar-crimson-light text-xs font-bold uppercase tracking-[0.25em] font-serif">
-                Four Pillars of Mastery
+                நான்கு சமையல் கலை தூண்கள் • FOUR CULINARY PILLARS
               </span>
               <h2 className="text-3xl sm:text-5xl font-black font-heading text-[#1A0508]">
-                Official Talent Disciplines
+                மாநில சமையல் போட்டி பிரிவுகள்
               </h2>
               <div className="h-0.5 w-24 bg-gradient-to-r from-transparent via-thezar-gold to-transparent mx-auto mt-2" />
               <p className="text-xs sm:text-sm text-gray-600 max-w-xl mx-auto pt-2">
-                Structured categories governed by specialized jury rubrics and state-level masters.
+                தமிழ்நாட்டின் பாரம்பரிய சுவை, பிராந்திய மசாலாக்கள் மற்றும் ஆரோக்கிய உணவுகளை போற்றும் 4 பிரதான பிரிவுகள்.
               </p>
             </div>
 
@@ -424,22 +424,22 @@ export default function AboutPage() {
               <div className="p-7 rounded-2xl bg-white border border-thezar-gold/30 shadow-md flex flex-col justify-between space-y-5 hover:border-thezar-gold hover:shadow-xl transition-all">
                 <div className="space-y-4">
                   <div className="w-14 h-14 rounded-2xl gold-gradient flex items-center justify-center text-thezar-crimson-dark shadow-sm">
-                    <Utensils className="w-7 h-7" />
+                    <Flame className="w-7 h-7" />
                   </div>
                   <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-thezar-crimson-dark bg-thezar-gold/20 px-3 py-1 rounded-full border border-thezar-gold/40">
-                    Pilot Active: Tirunelveli
+                    பைலட் ஆடிஷன் • Tirunelveli
                   </span>
                   <h3 className="text-xl font-bold font-heading text-[#1A0508]">
-                    Culinary Arts &amp; Cooking
+                    பாரம்பரிய நாட்டு சமையல்
                   </h3>
                   <p className="text-xs text-gray-600 leading-relaxed">
-                    Heritage South Indian regional cuisines, live spice gastronomy, signature recipes, and timed culinary battles.
+                    மண்பானை சமையல், பாட்டி வைத்திய பாரம்பரிய செய்முறைகள், கிராமத்து அசல் நாட்டு சுவை மற்றும் கைமணங்கள்.
                   </p>
                 </div>
                 <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-gray-500">Taste, Presentation &amp; Hygiene</span>
+                  <span className="text-[11px] font-semibold text-gray-500">சுவை, பாரம்பரியம் &amp; பக்குவம்</span>
                   <Link href="/competitions/cooking" className="text-xs font-bold text-thezar-crimson-dark hover:underline">
-                    Criteria →
+                    விதிகள் →
                   </Link>
                 </div>
               </div>
@@ -448,22 +448,22 @@ export default function AboutPage() {
               <div className="p-7 rounded-2xl bg-white border border-thezar-gold/30 shadow-md flex flex-col justify-between space-y-5 hover:border-thezar-gold hover:shadow-xl transition-all">
                 <div className="space-y-4">
                   <div className="w-14 h-14 rounded-2xl gold-gradient flex items-center justify-center text-thezar-crimson-dark shadow-sm">
-                    <Activity className="w-7 h-7" />
+                    <Utensils className="w-7 h-7" />
                   </div>
                   <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-thezar-crimson-dark bg-thezar-gold/20 px-3 py-1 rounded-full border border-thezar-gold/40">
-                    Season 2026
+                    சுவை சரித்திரம் • Regional Pride
                   </span>
                   <h3 className="text-xl font-bold font-heading text-[#1A0508]">
-                    Dance &amp; Choreography
+                    செட்டிநாடு &amp; கொங்கு ஸ்பெஷல்
                   </h3>
                   <p className="text-xs text-gray-600 leading-relaxed">
-                    Classical Bharatanatyam, dynamic folk arts (Karakattam, Oyilattam, Mayilattam), and contemporary fusion troupes.
+                    அம்மிக்கல்லில் அரைத்த நறுமண மசாலாக்கள், செட்டிநாட்டு காரக்குழம்புகள், கொங்கு நாட்டு கோழி மற்றும் மதுரை கறி விருந்து.
                   </p>
                 </div>
                 <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-gray-500">Rhythm, Expression &amp; Execution</span>
-                  <Link href="/competitions/dancing" className="text-xs font-bold text-thezar-crimson-dark hover:underline">
-                    Criteria →
+                  <span className="text-[11px] font-semibold text-gray-500">மசாலா பக்குவம் &amp; மணம்</span>
+                  <Link href="/competitions/cooking" className="text-xs font-bold text-thezar-crimson-dark hover:underline">
+                    விதிகள் →
                   </Link>
                 </div>
               </div>
@@ -472,22 +472,22 @@ export default function AboutPage() {
               <div className="p-7 rounded-2xl bg-white border border-thezar-gold/30 shadow-md flex flex-col justify-between space-y-5 hover:border-thezar-gold hover:shadow-xl transition-all">
                 <div className="space-y-4">
                   <div className="w-14 h-14 rounded-2xl gold-gradient flex items-center justify-center text-thezar-crimson-dark shadow-sm">
-                    <Music className="w-7 h-7" />
+                    <Trophy className="w-7 h-7" />
                   </div>
                   <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-thezar-crimson-dark bg-thezar-gold/20 px-3 py-1 rounded-full border border-thezar-gold/40">
-                    Season 2026
+                    அறுசுவை மேடை • Grand Feast
                   </span>
                   <h3 className="text-xl font-bold font-heading text-[#1A0508]">
-                    Vocal Music &amp; Singing
+                    அறுசுவை விருந்து &amp; பிரியாணி
                   </h3>
                   <p className="text-xs text-gray-600 leading-relaxed">
-                    Carnatic vocal virtuosity, retro Tamil cinema classics, spiritual devotionals, and vibrant village folk melodies.
+                    வாழை இலை திருமண விருந்து, திண்டுக்கல் &amp; ஆம்பூர் சீரக சம்பா பிரியாணி மற்றும் சோழ மண்டல அரச விருந்துகள்.
                   </p>
                 </div>
                 <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-gray-500">Pitch, Melody &amp; Emotional Depth</span>
-                  <Link href="/competitions/singing" className="text-xs font-bold text-thezar-crimson-dark hover:underline">
-                    Criteria →
+                  <span className="text-[11px] font-semibold text-gray-500">பரிமாறும் நேர்த்தி &amp; சமநிலை</span>
+                  <Link href="/competitions/cooking" className="text-xs font-bold text-thezar-crimson-dark hover:underline">
+                    விதிகள் →
                   </Link>
                 </div>
               </div>
@@ -496,22 +496,22 @@ export default function AboutPage() {
               <div className="p-7 rounded-2xl bg-white border border-thezar-gold/30 shadow-md flex flex-col justify-between space-y-5 hover:border-thezar-gold hover:shadow-xl transition-all">
                 <div className="space-y-4">
                   <div className="w-14 h-14 rounded-2xl gold-gradient flex items-center justify-center text-thezar-crimson-dark shadow-sm">
-                    <Flame className="w-7 h-7" />
+                    <Sparkles className="w-7 h-7" />
                   </div>
                   <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-thezar-crimson-dark bg-thezar-gold/20 px-3 py-1 rounded-full border border-thezar-gold/40">
-                    Season 2026
+                    ஆரோக்கிய உணவு • Wellness
                   </span>
                   <h3 className="text-xl font-bold font-heading text-[#1A0508]">
-                    Special Talents &amp; Variety
+                    சிறு தானியங்கள் &amp; பலகாரங்கள்
                   </h3>
                   <p className="text-xs text-gray-600 leading-relaxed">
-                    Silambam stick martial arts, classical Nadaswaram &amp; Thavil ensembles, voice mimicry, magic, and feats of skill.
+                    கம்பு, கேழ்வரகு, தினை ஆரோக்கிய உணவுகள் மற்றும் நெல்லை அல்வா, அதிரசம், பணியாரம் போன்ற பாரம்பரிய இனிப்புகள்.
                   </p>
                 </div>
                 <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-gray-500">Mastery, Uniqueness &amp; Stage Impact</span>
-                  <Link href="/competitions/special-talents" className="text-xs font-bold text-thezar-crimson-dark hover:underline">
-                    Criteria →
+                  <span className="text-[11px] font-semibold text-gray-500">சத்து, சுகாதாரம் &amp; சுவை</span>
+                  <Link href="/competitions/cooking" className="text-xs font-bold text-thezar-crimson-dark hover:underline">
+                    விதிகள் →
                   </Link>
                 </div>
               </div>
@@ -722,7 +722,7 @@ export default function AboutPage() {
               </span>
             </h2>
             <p className="text-xs sm:text-sm text-gray-300 max-w-xl mx-auto leading-relaxed">
-              Whether you are a culinary maestro in Tirunelveli, a classical dancer in Thanjavur, or a vocalist in Madurai,
+              Whether you are a traditional culinary maestro in Tirunelveli, a Chettinad flavor master, or a festive feast specialist in Madurai,
               your journey begins with a verified digital registration.
             </p>
             <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">

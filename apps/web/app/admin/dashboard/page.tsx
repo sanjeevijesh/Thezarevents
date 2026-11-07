@@ -65,7 +65,7 @@ export default function CentralAdminDashboardPage() {
     <>
       <Navbar />
 
-      <main className="flex-1 py-6 sm:py-10 px-3 sm:px-6 md:px-8 lg:px-12 xl:px-16 w-full max-w-full overflow-x-clip space-y-6 sm:space-y-8 font-sans">
+      <main className="flex-1 py-6 sm:py-10 px-3 sm:px-6 md:px-8 lg:px-12 xl:px-16 w-full max-w-full space-y-6 sm:space-y-8 font-sans">
         
         {/* Admin Header (Royal Velvet & Gold) */}
         <div className="p-5 sm:p-7 md:p-8 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#1A0205] via-[#2D040A] to-[#170104] text-white shadow-xl border border-amber-500/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 relative overflow-hidden">
@@ -218,7 +218,16 @@ export default function CentralAdminDashboardPage() {
                   </div>
                   <div>
                     <div className="flex items-center justify-between font-semibold mb-1 text-gray-800">
-                      <span>Dance &amp; Folk Choreography</span>
+                      <span>பாரம்பரிய நாட்டு சமையல் (Traditional &amp; Heritage)</span>
+                      <span className="font-mono text-amber-900 font-bold">540 (43%)</span>
+                    </div>
+                    <div className="w-full bg-gray-100 h-2.5 rounded-full overflow-hidden">
+                      <div className="bg-[#991B1B] h-full w-[43%]" />
+                    </div>
+                  </div>
+                  <div>
+                    <div className="flex items-center justify-between font-semibold mb-1 text-gray-800">
+                      <span>செட்டிநாடு &amp; கொங்கு ஸ்பெஷல் (Regional Delicacies)</span>
                       <span className="font-mono text-amber-800">320 (26%)</span>
                     </div>
                     <div className="w-full bg-gray-100 h-2.5 rounded-full overflow-hidden">
@@ -227,7 +236,7 @@ export default function CentralAdminDashboardPage() {
                   </div>
                   <div>
                     <div className="flex items-center justify-between font-semibold mb-1 text-gray-800">
-                      <span>Vocal Music &amp; Carol Fiesta</span>
+                      <span>அறுசுவை விருந்து &amp; பிரியாணி (Grand Feast &amp; Biryani)</span>
                       <span className="font-mono text-amber-900">268 (21%)</span>
                     </div>
                     <div className="w-full bg-gray-100 h-2.5 rounded-full overflow-hidden">
@@ -236,7 +245,7 @@ export default function CentralAdminDashboardPage() {
                   </div>
                   <div>
                     <div className="flex items-center justify-between font-semibold mb-1 text-gray-800">
-                      <span>Special Talents &amp; Cultural Variety</span>
+                      <span>சிறு தானியங்கள் &amp; பலகாரங்கள் (Millets &amp; Sweets)</span>
                       <span className="font-mono text-emerald-800">120 (10%)</span>
                     </div>
                     <div className="w-full bg-gray-100 h-2.5 rounded-full overflow-hidden">

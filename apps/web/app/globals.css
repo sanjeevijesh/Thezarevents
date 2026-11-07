@@ -19,7 +19,7 @@
 html {
   max-width: 100%;
   width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Smooth scrolling only on desktop with precision pointer, keeping mobile touch 100% free and responsive */
@@ -37,6 +37,7 @@ body {
   max-width: 100%;
   width: 100%;
   overflow-x: clip;
+  position: relative;
   min-height: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -58,11 +59,11 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.02em;
 }
 
-/* Enable vertical scrolling even when touching horizontal pill bars */
+/* Enable fluid native touch scrolling in both horizontal and vertical axes */
 .overflow-x-auto {
-  touch-action: pan-y;
+  touch-action: pan-x pan-y;
   -webkit-overflow-scrolling: touch;
-  overscroll-behavior-x: contain;
+  overscroll-behavior-x: auto;
 }
 
 /* Custom scrollbars */
@@ -126,26 +127,11 @@ h1, h2, h3, h4, h5, h6 {
 /* SMOOTH SCROLLING, REVEAL-ON-SCROLL & LUXURY HOVER INTERACTIONS */
 /* =================================================================== */
 
-/* Scroll Revealing Transitions (Desktop / Tablet) */
-.reveal-init {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
+/* Instant visibility for all sections to guarantee fluid native scrolling with zero lockups */
+.reveal-init,
 .reveal-visible {
   opacity: 1 !important;
-  transform: translateY(0) !important;
-}
-
-/* On mobile phones, render sections instantly without waiting for observer or transform, preventing scroll lockups */
-@media (max-width: 767px) {
-  .reveal-init {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-    will-change: auto !important;
-  }
+  transform: none !important;
 }
 
 /* Stagger delays for children */

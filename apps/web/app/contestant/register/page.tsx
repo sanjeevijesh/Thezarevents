@@ -44,7 +44,7 @@ export default function RegisterWizardPage() {
     pincode: '627001',
 
     // Step 3: Competition
-    categoryCode: 'COOKING',
+    categoryCode: 'COOKING_TRADITIONAL',
     participationType: 'INDIVIDUAL',
 
     // Step 4: Dynamic Category Data (Cooking Pilot defaults)
@@ -54,7 +54,7 @@ export default function RegisterWizardPage() {
     cookingRecipeSummary: 'Authentic slow-cooked mutton with freshly ground spices and ghee-roasted aromatics.',
     cookingAllergyDeclaration: 'None',
 
-    // Dancing / Singing / Special backups
+    // Culinary specialty backups
     danceStyle: 'Bharatanatyam',
     singingGenre: 'Carnatic',
     specialTalentDesc: '',
@@ -103,7 +103,7 @@ export default function RegisterWizardPage() {
         return;
       }
     } else if (currentStep === 4) {
-      if (formData.categoryCode === 'COOKING') {
+      if (formData.categoryCode.startsWith('COOKING') || formData.categoryCode === 'COOKING') {
         if (!formData.cookingSignatureDish || formData.cookingSignatureDish.length < 3) {
           setValidationError('Signature Dish name is required');
           return;
@@ -212,7 +212,7 @@ export default function RegisterWizardPage() {
     <>
       <Navbar />
 
-      <main className="flex-1 py-12 px-3.5 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full overflow-x-clip space-y-8">
+      <main className="flex-1 py-12 px-3.5 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full space-y-8">
         {/* Wizard Header */}
         <div className="text-center space-y-3">
           <div className="w-16 h-16 mx-auto rounded-full overflow-hidden p-0.5 bg-gradient-to-tr from-thezar-gold-dark via-thezar-gold to-thezar-gold-light shadow-gold-glow">
@@ -434,13 +434,13 @@ export default function RegisterWizardPage() {
 
               <div className="space-y-4 text-xs">
                 <div>
-                  <label className="block font-semibold text-thezar-navy mb-2">Talent Category *</label>
+                  <label className="block font-semibold text-thezar-navy mb-2">சமையல் போட்டி பிரிவு (Culinary Category) *</label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {[
-                      { code: 'COOKING', name: 'Culinary Arts & Cooking', active: true, tag: 'Pilot Tirunelveli' },
-                      { code: 'DANCING', name: 'Dance & Choreography', active: true, tag: 'Season 2026' },
-                      { code: 'SINGING', name: 'Vocal Music & Singing', active: true, tag: 'Season 2026' },
-                      { code: 'SPECIAL', name: 'Special Talents', active: true, tag: 'Season 2026' },
+                      { code: 'COOKING_TRADITIONAL', name: 'பாரம்பரிய நாட்டு சமையல்', tag: 'Traditional Heritage Cooking' },
+                      { code: 'COOKING_CHETTINAD', name: 'செட்டிநாடு & கொங்கு ஸ்பெஷல்', tag: 'Regional Delicacies & Spices' },
+                      { code: 'COOKING_VIRUNDHU', name: 'அறுசுவை விருந்து & பிரியாணி', tag: 'Grand Feast & Biryani' },
+                      { code: 'COOKING_MILLETS', name: 'சிறு தானியங்கள் & பலகாரங்கள்', tag: 'Millets, Wellness & Sweets' },
                     ].map((c) => (
                       <button
                         key={c.code}
@@ -453,8 +453,8 @@ export default function RegisterWizardPage() {
                         }`}
                       >
                         <div>
-                          <span className="block text-sm text-thezar-navy">{c.name}</span>
-                          <span className="text-[10px] text-gray-400">{c.tag}</span>
+                          <span className="block text-sm font-bold text-thezar-navy">{c.name}</span>
+                          <span className="text-[10px] text-amber-800 font-medium">{c.tag}</span>
                         </div>
                         {formData.categoryCode === c.code && (
                           <CheckCircle2 className="w-5 h-5 text-thezar-gold" />
