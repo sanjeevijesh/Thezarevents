@@ -141,11 +141,17 @@ export default function ContestantLoginPage() {
         {/* Brand */}
         <div className="text-center space-y-3">
           <Link href="/" className="inline-flex items-center gap-3.5">
-            <div className="relative w-16 h-16 rounded-full overflow-hidden p-0.5 bg-gradient-to-tr from-thezar-gold-dark via-thezar-gold to-thezar-gold-light shadow-gold-glow flex-shrink-0">
+            <div
+              className="relative w-16 h-16 rounded-full overflow-hidden p-0.5 bg-gradient-to-tr from-thezar-gold-dark via-thezar-gold to-thezar-gold-light shadow-gold-glow flex-shrink-0"
+              style={{ width: '64px', height: '64px', maxWidth: '64px', maxHeight: '64px' }}
+            >
               <img
                 src="/logo.png"
                 alt="Thezar Events Official Logo"
+                width={64}
+                height={64}
                 className="w-full h-full object-cover rounded-full"
+                style={{ width: '100%', height: '100%', maxWidth: '100%', maxHeight: '100%', display: 'block' }}
               />
             </div>
             <div className="text-left">

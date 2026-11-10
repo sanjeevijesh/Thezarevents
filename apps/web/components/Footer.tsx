@@ -115,13 +115,17 @@ export function Footer() {
           {/* Column 1: Brand & Social Media (lg:col-span-4) */}
           <div className="lg:col-span-4 space-y-4">
             <Link href="/" className="inline-flex items-center gap-3.5 group">
-              <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden p-0.5 bg-gradient-to-tr from-amber-600 via-amber-400 to-yellow-200 shadow-md flex-shrink-0 group-hover:scale-105 transition-transform">
+              <div
+                className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden p-0.5 bg-gradient-to-tr from-amber-600 via-amber-400 to-yellow-200 shadow-md flex-shrink-0 group-hover:scale-105 transition-transform"
+                style={{ width: '48px', height: '48px', maxWidth: '56px', maxHeight: '56px' }}
+              >
                 <img
                   src="/logo.png"
                   alt="Thezar Events Official Logo"
                   className="w-full h-full object-cover rounded-full bg-white"
                   width={56}
                   height={56}
+                  style={{ width: '100%', height: '100%', maxWidth: '100%', maxHeight: '100%', display: 'block' }}
                 />
               </div>
               <div>

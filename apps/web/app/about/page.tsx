@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { InteractiveCulinaryArtifact } from '@/components/InteractiveCookingToys';
 import {
   Trophy,
   Target,
@@ -98,11 +99,17 @@ export default function AboutPage() {
           <div className="relative max-w-5xl mx-auto text-center space-y-8 z-10">
             {/* Centerpiece 3D Medallion Logo */}
             <div className="inline-block relative group">
-              <div className="w-28 h-28 sm:w-36 sm:h-36 mx-auto rounded-full p-1 bg-gradient-to-tr from-thezar-gold-dark via-thezar-gold-bright to-amber-200 shadow-gold-glow-lg group-hover:scale-105 transition-transform duration-500">
+              <div
+                className="w-28 h-28 sm:w-36 sm:h-36 mx-auto rounded-full p-1 bg-gradient-to-tr from-thezar-gold-dark via-thezar-gold-bright to-amber-200 shadow-gold-glow-lg group-hover:scale-105 transition-transform duration-500 overflow-hidden"
+                style={{ maxWidth: '144px', maxHeight: '144px' }}
+              >
                 <img
                   src="/logo.png"
                   alt="THEZAR EVENTS"
+                  width={144}
+                  height={144}
                   className="w-full h-full object-cover rounded-full"
+                  style={{ width: '100%', height: '100%', maxWidth: '100%', maxHeight: '100%', display: 'block' }}
                 />
               </div>
               <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-4 py-0.5 rounded-full bg-[#1A0307] border border-thezar-gold/50 text-[10px] sm:text-xs font-black tracking-widest text-thezar-gold uppercase font-serif shadow-xl whitespace-nowrap">
@@ -126,6 +133,14 @@ export default function AboutPage() {
                 Spanning all 38 districts from Kanniyakumari to Chennai, we celebrate authentic home cooks, parambariya samayal masters,
                 regional spice custodians, and grassroots culinary geniuses on one prestigious state stage.
               </p>
+
+              {/* Statewide Interactive Culinary Heritage Showcase */}
+              <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10 pt-4 pb-2">
+                <InteractiveCulinaryArtifact type="cooker" size="sm" />
+                <InteractiveCulinaryArtifact type="tawa" size="sm" />
+                <InteractiveCulinaryArtifact type="pot" size="sm" />
+                <InteractiveCulinaryArtifact type="ladle" size="sm" />
+              </div>
             </div>
 
             {/* Season Metrics Grid */}
@@ -420,15 +435,15 @@ export default function AboutPage() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {/* Category 1 */}
+              {/* Category 1: Traditional Heritage Cooking */}
               <div className="p-7 rounded-2xl bg-white border border-thezar-gold/30 shadow-md flex flex-col justify-between space-y-5 hover:border-thezar-gold hover:shadow-xl transition-all">
                 <div className="space-y-4">
-                  <div className="w-14 h-14 rounded-2xl gold-gradient flex items-center justify-center text-thezar-crimson-dark shadow-sm">
-                    <Flame className="w-7 h-7" />
+                  <div className="flex items-center justify-between">
+                    <InteractiveCulinaryArtifact type="pot" size="sm" />
+                    <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-thezar-crimson-dark bg-thezar-gold/20 px-3 py-1 rounded-full border border-thezar-gold/40">
+                      பைலட் • TVL
+                    </span>
                   </div>
-                  <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-thezar-crimson-dark bg-thezar-gold/20 px-3 py-1 rounded-full border border-thezar-gold/40">
-                    பைலட் ஆடிஷன் • Tirunelveli
-                  </span>
                   <h3 className="text-xl font-bold font-heading text-[#1A0508]">
                     பாரம்பரிய நாட்டு சமையல்
                   </h3>
@@ -437,22 +452,22 @@ export default function AboutPage() {
                   </p>
                 </div>
                 <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-gray-500">சுவை, பாரம்பரியம் &amp; பக்குவம்</span>
+                  <span className="text-[11px] font-semibold text-gray-500">சுவை &amp; பாரம்பரியம்</span>
                   <Link href="/competitions/cooking" className="text-xs font-bold text-thezar-crimson-dark hover:underline">
                     விதிகள் →
                   </Link>
                 </div>
               </div>
 
-              {/* Category 2 */}
+              {/* Category 2: Chettinad & Regional Delicacies */}
               <div className="p-7 rounded-2xl bg-white border border-thezar-gold/30 shadow-md flex flex-col justify-between space-y-5 hover:border-thezar-gold hover:shadow-xl transition-all">
                 <div className="space-y-4">
-                  <div className="w-14 h-14 rounded-2xl gold-gradient flex items-center justify-center text-thezar-crimson-dark shadow-sm">
-                    <Utensils className="w-7 h-7" />
+                  <div className="flex items-center justify-between">
+                    <InteractiveCulinaryArtifact type="tawa" size="sm" />
+                    <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-thezar-crimson-dark bg-thezar-gold/20 px-3 py-1 rounded-full border border-thezar-gold/40">
+                      சுவை சரித்திரம்
+                    </span>
                   </div>
-                  <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-thezar-crimson-dark bg-thezar-gold/20 px-3 py-1 rounded-full border border-thezar-gold/40">
-                    சுவை சரித்திரம் • Regional Pride
-                  </span>
                   <h3 className="text-xl font-bold font-heading text-[#1A0508]">
                     செட்டிநாடு &amp; கொங்கு ஸ்பெஷல்
                   </h3>
@@ -461,22 +476,22 @@ export default function AboutPage() {
                   </p>
                 </div>
                 <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-gray-500">மசாலா பக்குவம் &amp; மணம்</span>
+                  <span className="text-[11px] font-semibold text-gray-500">மசாலா பக்குவம்</span>
                   <Link href="/competitions/cooking" className="text-xs font-bold text-thezar-crimson-dark hover:underline">
                     விதிகள் →
                   </Link>
                 </div>
               </div>
 
-              {/* Category 3 */}
+              {/* Category 3: Grand Festive Feast & Biryani */}
               <div className="p-7 rounded-2xl bg-white border border-thezar-gold/30 shadow-md flex flex-col justify-between space-y-5 hover:border-thezar-gold hover:shadow-xl transition-all">
                 <div className="space-y-4">
-                  <div className="w-14 h-14 rounded-2xl gold-gradient flex items-center justify-center text-thezar-crimson-dark shadow-sm">
-                    <Trophy className="w-7 h-7" />
+                  <div className="flex items-center justify-between">
+                    <InteractiveCulinaryArtifact type="cooker" size="sm" />
+                    <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-thezar-crimson-dark bg-thezar-gold/20 px-3 py-1 rounded-full border border-thezar-gold/40">
+                      அறுசுவை மேடை
+                    </span>
                   </div>
-                  <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-thezar-crimson-dark bg-thezar-gold/20 px-3 py-1 rounded-full border border-thezar-gold/40">
-                    அறுசுவை மேடை • Grand Feast
-                  </span>
                   <h3 className="text-xl font-bold font-heading text-[#1A0508]">
                     அறுசுவை விருந்து &amp; பிரியாணி
                   </h3>
@@ -485,22 +500,22 @@ export default function AboutPage() {
                   </p>
                 </div>
                 <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-gray-500">பரிமாறும் நேர்த்தி &amp; சமநிலை</span>
+                  <span className="text-[11px] font-semibold text-gray-500">பரிமாறும் நேர்த்தி</span>
                   <Link href="/competitions/cooking" className="text-xs font-bold text-thezar-crimson-dark hover:underline">
                     விதிகள் →
                   </Link>
                 </div>
               </div>
 
-              {/* Category 4 */}
+              {/* Category 4: Millets, Wellness & Championship */}
               <div className="p-7 rounded-2xl bg-white border border-thezar-gold/30 shadow-md flex flex-col justify-between space-y-5 hover:border-thezar-gold hover:shadow-xl transition-all">
                 <div className="space-y-4">
-                  <div className="w-14 h-14 rounded-2xl gold-gradient flex items-center justify-center text-thezar-crimson-dark shadow-sm">
-                    <Sparkles className="w-7 h-7" />
+                  <div className="flex items-center justify-between">
+                    <InteractiveCulinaryArtifact type="ladle" size="sm" />
+                    <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-thezar-crimson-dark bg-thezar-gold/20 px-3 py-1 rounded-full border border-thezar-gold/40">
+                      மாநில கோப்பை
+                    </span>
                   </div>
-                  <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-thezar-crimson-dark bg-thezar-gold/20 px-3 py-1 rounded-full border border-thezar-gold/40">
-                    ஆரோக்கிய உணவு • Wellness
-                  </span>
                   <h3 className="text-xl font-bold font-heading text-[#1A0508]">
                     சிறு தானியங்கள் &amp; பலகாரங்கள்
                   </h3>
@@ -509,7 +524,7 @@ export default function AboutPage() {
                   </p>
                 </div>
                 <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-gray-500">சத்து, சுகாதாரம் &amp; சுவை</span>
+                  <span className="text-[11px] font-semibold text-gray-500">சத்து &amp; சுகாதாரம்</span>
                   <Link href="/competitions/cooking" className="text-xs font-bold text-thezar-crimson-dark hover:underline">
                     விதிகள் →
                   </Link>

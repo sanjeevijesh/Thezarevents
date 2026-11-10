@@ -95,11 +95,10 @@ export default function ContactPage() {
           <div className="relative z-10 w-full px-4 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 space-y-10">
             {/* Top Pill & Headline */}
             <div className="text-center max-w-4xl mx-auto space-y-4">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-950/80 via-red-950/80 to-amber-950/80 border border-amber-400/40 shadow-gold-glow">
-                <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-                <span className="text-[11px] font-mono font-bold tracking-[0.25em] text-amber-300 uppercase">
-                  CENTRAL SECRETARIAT • TIRUNELVELI &amp; CHENNAI
-                </span>
+              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-lg bg-gradient-to-r from-amber-950/70 via-black/60 to-transparent border-l-2 border-amber-400 shadow-sm text-xs sm:text-sm font-serif tracking-[0.2em] uppercase">
+                <span className="font-bold text-amber-200">CENTRAL SECRETARIAT</span>
+                <span className="text-amber-400/50">•</span>
+                <span className="text-gray-200 font-sans text-xs tracking-wider font-semibold">TIRUNELVELI &amp; CHENNAI</span>
               </div>
 
               <h1 className="text-4xl sm:text-6xl font-black font-serif tracking-tight text-white leading-tight uppercase">

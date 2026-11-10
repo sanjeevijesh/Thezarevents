@@ -212,10 +212,10 @@ export default async function CategoryDetailPage({ params }: { params: Promise<{
                 <span className="font-semibold text-white">{category.pilotDistrict} District</span>
               </div>
             )}
-            <div className="ml-auto">
+            <div className="w-full sm:w-auto sm:ml-auto pt-2 sm:pt-0">
               <Link
                 href="/contestant/register"
-                className="px-6 py-2.5 rounded-lg text-xs font-bold gold-gradient text-thezar-navy shadow-gold-glow inline-flex items-center gap-1.5"
+                className="w-full sm:w-auto px-6 py-2.5 rounded-lg text-xs font-bold gold-gradient text-thezar-navy shadow-gold-glow inline-flex items-center justify-center gap-1.5"
               >
                 <Sparkles className="w-4 h-4" /> Register Now
               </Link>

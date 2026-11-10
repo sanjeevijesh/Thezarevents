@@ -215,8 +215,18 @@ export default function RegisterWizardPage() {
       <main className="flex-1 py-12 px-3.5 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full space-y-8">
         {/* Wizard Header */}
         <div className="text-center space-y-3">
-          <div className="w-16 h-16 mx-auto rounded-full overflow-hidden p-0.5 bg-gradient-to-tr from-thezar-gold-dark via-thezar-gold to-thezar-gold-light shadow-gold-glow">
-            <img src="/logo.png" alt="Thezar Events" className="w-full h-full object-cover rounded-full" />
+          <div
+            className="w-16 h-16 mx-auto rounded-full overflow-hidden p-0.5 bg-gradient-to-tr from-thezar-gold-dark via-thezar-gold to-thezar-gold-light shadow-gold-glow flex-shrink-0"
+            style={{ width: '64px', height: '64px', maxWidth: '64px', maxHeight: '64px' }}
+          >
+            <img
+              src="/logo.png"
+              alt="Thezar Events"
+              width={64}
+              height={64}
+              className="w-full h-full object-cover rounded-full"
+              style={{ width: '100%', height: '100%', maxWidth: '100%', maxHeight: '100%', display: 'block' }}
+            />
           </div>
           <span className="text-xs font-bold uppercase tracking-widest text-thezar-gold bg-thezar-crimson-dark px-3 py-1 rounded-full border border-thezar-gold/30 font-serif">
             Official Contestant Application

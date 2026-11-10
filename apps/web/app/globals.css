@@ -17,9 +17,10 @@
 
 /* Prevent horizontal scroll without breaking mobile vertical touch momentum */
 html {
-  max-width: 100%;
+  max-width: 100vw;
   width: 100%;
-  overflow-x: clip;
+  overflow-x: hidden;
+  background-color: #0A0204;
 }
 
 /* Smooth scrolling only on desktop with precision pointer, keeping mobile touch 100% free and responsive */
@@ -31,12 +32,12 @@ html {
 }
 
 body {
-  background-color: var(--background);
+  background-color: #0A0204;
   color: var(--foreground);
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  max-width: 100%;
+  max-width: 100vw;
   width: 100%;
-  overflow-x: clip;
+  overflow-x: hidden;
   position: relative;
   min-height: 100%;
   -webkit-font-smoothing: antialiased;
@@ -52,6 +53,17 @@ iframe,
 embed,
 object {
   max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+header img,
+nav img {
+  max-width: 48px !important;
+  max-height: 48px !important;
+  object-fit: cover;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -126,6 +138,108 @@ h1, h2, h3, h4, h5, h6 {
 /* =================================================================== */
 /* SMOOTH SCROLLING, REVEAL-ON-SCROLL & LUXURY HOVER INTERACTIONS */
 /* =================================================================== */
+
+/* Smooth Scroll Reveal Animations */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal-left {
+  opacity: 0;
+  transform: translateX(-32px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal-right {
+  opacity: 0;
+  transform: translateX(32px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal-scale {
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal.is-revealed,
+.scroll-reveal-left.is-revealed,
+.scroll-reveal-right.is-revealed,
+.scroll-reveal-scale.is-revealed {
+  opacity: 1 !important;
+  transform: translate(0, 0) scale(1) !important;
+}
+
+/* Stagger Delays */
+.reveal-delay-1 { transition-delay: 100ms !important; }
+.reveal-delay-2 { transition-delay: 200ms !important; }
+.reveal-delay-3 { transition-delay: 300ms !important; }
+.reveal-delay-4 { transition-delay: 400ms !important; }
+.reveal-delay-5 { transition-delay: 500ms !important; }
+.reveal-delay-6 { transition-delay: 600ms !important; }
+
+/* =================================================================== */
+/* 3D CULINARY CARDS FANNED ENTRANCE & GOLDEN SPECULAR SWEEP */
+/* =================================================================== */
+.culinary-card-reveal {
+  opacity: 0;
+  transform: perspective(1000px) translateY(55px) scale(0.92);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+  will-change: opacity, transform;
+}
+
+.culinary-card-reveal.card-tilt-1 {
+  transform: perspective(1000px) rotateY(-12deg) translateY(55px) scale(0.92);
+}
+.culinary-card-reveal.card-tilt-2 {
+  transform: perspective(1000px) rotateY(-4deg) translateY(45px) scale(0.94);
+}
+.culinary-card-reveal.card-tilt-3 {
+  transform: perspective(1000px) rotateY(4deg) translateY(45px) scale(0.94);
+}
+.culinary-card-reveal.card-tilt-4 {
+  transform: perspective(1000px) rotateY(12deg) translateY(55px) scale(0.92);
+}
+
+.culinary-card-reveal.is-revealed {
+  opacity: 1 !important;
+  transform: perspective(1000px) rotateY(0deg) translateY(0px) scale(1) !important;
+}
+
+/* Diagonal Gold Specular Sheen Effect */
+.gold-sheen-card {
+  position: relative;
+  overflow: hidden;
+}
+.gold-sheen-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    transparent 40%,
+    rgba(255, 223, 115, 0.22) 50%,
+    transparent 60%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 10;
+}
+.gold-sheen-card:hover::before {
+  left: 150%;
+}
 
 /* Instant visibility for all sections to guarantee fluid native scrolling with zero lockups */
 .reveal-init,

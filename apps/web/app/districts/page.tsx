@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { InteractiveCulinaryArtifact } from '@/components/InteractiveCookingToys';
 import {
   MapPin,
   Search,
@@ -73,11 +74,12 @@ export default function DistrictsPage() {
           <div className="relative z-10 w-full max-w-full px-3.5 sm:px-6 md:px-10 lg:px-12 xl:px-16 2xl:px-20 space-y-8 sm:space-y-10">
             {/* Top Pill & Headline */}
             <div className="text-center max-w-4xl mx-auto space-y-3.5 sm:space-y-4">
-              <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-950/80 via-red-950/80 to-amber-950/80 border border-amber-400/40 shadow-gold-glow max-w-full">
-                <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse flex-shrink-0" />
-                <span className="text-[10px] sm:text-[11px] font-mono font-bold tracking-wider sm:tracking-[0.25em] text-amber-300 uppercase break-all sm:break-normal">
-                  STATEWIDE REPRESENTATION • 38 DISTRICTS • பாரம்பரிய சமையல்
-                </span>
+              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-lg bg-gradient-to-r from-amber-950/70 via-black/60 to-transparent border-l-2 border-amber-400 shadow-sm text-xs sm:text-sm font-serif tracking-[0.2em] uppercase">
+                <span className="font-bold text-amber-200">STATEWIDE REPRESENTATION</span>
+                <span className="text-amber-400/50">•</span>
+                <span className="text-gray-200 font-sans text-xs tracking-wider font-semibold">ALL 38 DISTRICTS</span>
+                <span className="hidden sm:inline text-amber-400/50">•</span>
+                <span className="hidden sm:inline text-amber-300 font-serif">பாரம்பரிய சமையல்</span>
               </div>
 
               <h1 className="text-4xl sm:text-6xl font-black font-serif tracking-tight text-white leading-tight uppercase">
@@ -96,6 +98,12 @@ export default function DistrictsPage() {
               <p className="text-xs sm:text-sm md:text-base text-gray-300 max-w-2xl mx-auto leading-relaxed font-sans">
                 From Kanniyakumari in the south to Tiruvallur in the north. Explore your home district culinary arena, regional cuisine specialties, assigned venues, and audition registration dates.
               </p>
+
+              {/* Interactive Regional Culinary Showcase */}
+              <div className="flex items-center justify-center gap-6 sm:gap-12 pt-3 pb-1">
+                <InteractiveCulinaryArtifact type="pot" size="sm" />
+                <InteractiveCulinaryArtifact type="tawa" size="sm" />
+              </div>
             </div>
 
             {/* 4 Hero Highlight Metrics */}

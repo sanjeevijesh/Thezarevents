@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { ScrollRevealProvider } from '@/components/ScrollRevealProvider';
+import { EventIntroLoader } from '@/components/EventIntroLoader';
+import { PrivacyConsentModal } from '@/components/PrivacyConsentModal';
+import { ScrollToTopButton } from '@/components/ScrollToTopButton';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -44,7 +47,10 @@ export default function RootLayout({
   return (
     <html lang="en" className="w-full max-w-full">
       <body className="min-h-screen flex flex-col antialiased bg-[#0A0204] text-gray-900 w-full max-w-full">
+        <EventIntroLoader />
+        <PrivacyConsentModal />
         <ScrollRevealProvider>{children}</ScrollRevealProvider>
+        <ScrollToTopButton />
       </body>
     </html>
   );
