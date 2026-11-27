@@ -111,15 +111,14 @@ export default function HomePage() {
       <main id="main-content" className="flex-1 bg-[#F8F5EF] text-[#292929] pb-20 lg:pb-0">
         {/* SECTION 1: PREMIUM EDITORIAL HERO SECTION */}
         <section className="relative bg-[#65000B] text-[#F8F5EF] border-b-2 border-[#D4A33D]/50 overflow-hidden">
-          {/* Atmospheric Background Photography with Deep Burgundy (#65000B) Overlay */}
+          {/* Atmospheric Background Photography with Deep Burgundy (#65000B) 20% Overlay */}
           <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
             <img
               src="/images/cake-thiruvila/cake-showcase.jpg"
               alt=""
-              className="w-full h-full object-cover object-center opacity-35"
+              className="w-full h-full object-cover object-center opacity-20"
             />
-            <div className="absolute inset-0 bg-[#65000B]/80" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#65000B] via-[#65000B]/85 to-[#65000B]/70" />
+            <div className="absolute inset-0 bg-[#65000B]/20" />
           </div>
 
           {/* Subtle Ambient Radial Gold & Burgundy Aura */}
