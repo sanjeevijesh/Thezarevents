@@ -1,23 +1,18 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, MessageCircle } from 'lucide-react';
+import { THEZAR_BRAND } from '@/lib/brand';
 
 export function ScrollToTopButton() {
-  const [isVisible, setIsVisible] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 200) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
+      setShowScrollTop(window.scrollY > 200);
     };
 
-    // Initial check
     handleScroll();
-
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -32,27 +27,33 @@ export function ScrollToTopButton() {
   };
 
   return (
-    <div
-      className={`fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-40 transition-all duration-300 ${
-        isVisible ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-4 pointer-events-none'
-      }`}
-    >
+    <div className="fixed bottom-20 right-4 sm:bottom-8 sm:right-8 z-40 flex flex-col items-center gap-3 no-print">
+      {/* WhatsApp Support Button (always above Scroll to Top) */}
+      <a
+        href={THEZAR_BRAND.contact.whatsappHref}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Chat with THEZAR on WhatsApp"
+        title="Chat on WhatsApp"
+        className="group relative w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#15803D] hover:bg-[#166534] text-white border-2 border-[#D4A33D] shadow-editorial-lg transition-transform duration-300 hover:scale-110 active:scale-95 flex items-center justify-center"
+      >
+        <MessageCircle className="w-5 h-5" />
+      </a>
+
+      {/* Scroll to Top Button */}
       <button
         onClick={scrollToTop}
         type="button"
         aria-label="Back to Top"
         title="Scroll to Top"
-        className="group relative w-11 h-11 sm:w-12 sm:h-12 rounded-full p-0.5 bg-gradient-to-tr from-amber-600 via-amber-400 to-yellow-200 shadow-gold-glow hover:shadow-xl transition-transform duration-300 hover:scale-110 active:scale-95 cursor-pointer flex items-center justify-center border border-amber-300/60"
+        className={`group relative w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#65000B] hover:bg-[#470007] text-[#D4A33D] border-2 border-[#D4A33D] shadow-editorial-lg transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer flex items-center justify-center ${
+          showScrollTop
+            ? 'opacity-100 translate-y-0 pointer-events-auto'
+            : 'opacity-0 translate-y-3 pointer-events-none h-0 overflow-hidden border-0'
+        }`}
       >
-        {/* Inner Core */}
-        <div className="w-full h-full rounded-full bg-gradient-to-b from-[#200206] to-[#140103] flex items-center justify-center transition-colors group-hover:bg-[#2A0308]">
-          <ArrowUp className="w-5 h-5 text-amber-300 group-hover:text-amber-200 group-hover:-translate-y-0.5 transition-transform stroke-[2.5]" />
-        </div>
-
-        {/* Ambient Ring Glow */}
-        <span className="absolute -inset-1 rounded-full bg-amber-400/20 blur-sm pointer-events-none group-hover:bg-amber-400/40 transition-colors" />
+        <ArrowUp className="w-5 h-5 group-hover:-translate-y-0.5 transition-transform stroke-[2.5]" />
       </button>
     </div>
   );
 }
-

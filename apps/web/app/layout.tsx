@@ -1,41 +1,48 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { ScrollRevealProvider } from '@/components/ScrollRevealProvider';
-import { EventIntroLoader } from '@/components/EventIntroLoader';
-import { PrivacyConsentModal } from '@/components/PrivacyConsentModal';
 import { ScrollToTopButton } from '@/components/ScrollToTopButton';
+import { ConversionHookBanner } from '@/components/ConversionHookBanner';
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
+  themeColor: '#65000B',
 };
 
 export const metadata: Metadata = {
-  title: 'THEZAR 2026 – தமிழ்நாடு சமையல் பெருவிழா | Grand Tamil Nadu Culinary Championship',
+  title: 'THEZAR Events | Cake Thiruvila – Celebrate the Art of Baking',
   description:
-    'Discovering Tamil Nadu’s finest home cooks and traditional culinary masters across all 38 districts. From the Tirunelveli pilot arena to the Chennai Grand Finale for the Luxury Villa & Golden Ladle (தங்கக் கரண்டி).',
+    'Discover Cake Thiruvila by THEZAR, a celebration of baking, creativity and cake artistry. Explore the event and register online for ₹100.',
   keywords: [
-    'Thezar',
-    'Tamil Nadu Cooking Competition',
-    'தமிழ்நாடு சமையல் போட்டி',
-    'Tirunelveli Cooking Competition',
-    'பாரம்பரிய சமையல்',
-    'Chettinad Samayal',
-    'Kongunadu Cooking',
-    'Chennai Grand Finale',
-    'Thangakkarandi Golden Ladle',
-    'thezarevents.com',
+    'THEZAR',
+    'THEZAR Events',
+    'Cake Thiruvila',
+    'கேக் திருவிழா',
+    'Cake Competition',
+    'Cake Artistry',
+    'Baking Festival Tamil Nadu',
   ],
-  authors: [{ name: 'THEZAR Culinary Events' }],
-  metadataBase: new URL('https://thezarevents.com'),
+  authors: [{ name: 'THEZAR Events' }],
+  icons: {
+    icon: '/logo.png',
+    apple: '/logo.png',
+  },
   openGraph: {
-    title: 'THEZAR 2026 – தமிழ்நாடு சமையல் பெருவிழா',
-    description: 'Tamil Nadu’s Premier 38-District Cooking Championship & Culinary Festival.',
-    url: 'https://thezarevents.com',
-    siteName: 'THEZAR சமையல்',
+    title: 'THEZAR Events | Cake Thiruvila – Celebrate the Art of Baking',
+    description:
+      'Discover Cake Thiruvila by THEZAR, a celebration of baking, creativity and cake artistry. Register online for ₹100.',
+    siteName: 'THEZAR Events',
     locale: 'en_IN',
     type: 'website',
+    images: ['/images/cake-thiruvila/hero-cake.jpg'],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'THEZAR Events | Cake Thiruvila',
+    description:
+      'Discover Cake Thiruvila by THEZAR, a celebration of baking, creativity and cake artistry. Register online for ₹100.',
+    images: ['/images/cake-thiruvila/hero-cake.jpg'],
   },
 };
 
@@ -46,10 +53,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="w-full max-w-full">
-      <body className="min-h-screen flex flex-col antialiased bg-[#0A0204] text-gray-900 w-full max-w-full">
-        <EventIntroLoader />
-        <PrivacyConsentModal />
+      <body className="min-h-screen flex flex-col antialiased bg-[#F8F5EF] text-[#292929] w-full max-w-full">
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         <ScrollRevealProvider>{children}</ScrollRevealProvider>
+        <ConversionHookBanner />
         <ScrollToTopButton />
       </body>
     </html>

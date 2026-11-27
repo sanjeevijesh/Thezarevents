@@ -1,203 +1,531 @@
-'use client';
+﻿'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { Menu, X, ArrowRight, User, Shield, Gavel, LayoutDashboard } from 'lucide-react';
+import { usePathname, useRouter } from 'next/navigation';
+import {
+  Menu,
+  X,
+  ChevronDown,
+  User,
+  LayoutDashboard,
+  Ticket,
+  FileText,
+  LogOut,
+  ArrowRight,
+  Calendar,
+  BookOpen,
+  Sparkles,
+} from 'lucide-react';
+import { THEZAR_BRAND } from '@/lib/brand';
+import { AnnouncementBar } from './AnnouncementBar';
 
-export function Navbar() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+interface SessionUser {
+  userId: string;
+  fullName: string;
+  phone: string;
+  email: string;
+  role: string;
+}
+
+interface NavbarProps {
+  announcementText?: string | null;
+}
+
+export function Navbar({ announcementText }: NavbarProps) {
   const pathname = usePathname();
+  const router = useRouter();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [eventsDropdownOpen, setEventsDropdownOpen] = useState(false);
+  const [mobileEventsOpen, setMobileEventsOpen] = useState(false);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [navVisible, setNavVisible] = useState(true);
+  const [user, setUser] = useState<SessionUser | null>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const accountRef = useRef<HTMLDivElement>(null);
+  const lastScrollY = useRef(0);
 
-  // Close mobile drawer on route change
   useEffect(() => {
-    setMobileMenuOpen(false);
+    setMobileOpen(false);
+    setEventsDropdownOpen(false);
+    setAccountMenuOpen(false);
   }, [pathname]);
 
-  const navLinks = [
-    { name: 'Home', href: '/' },
-    { name: 'Events', href: '/events' },
-    { name: 'Districts', href: '/districts' },
-    { name: 'About TheZar', href: '/about' },
-    { name: 'Contact', href: '/contact' },
+  useEffect(() => {
+    const onScroll = () => {
+      const currentY = window.scrollY;
+      setScrolled(currentY > 12);
+
+      if (currentY < 80 || mobileOpen || eventsDropdownOpen || accountMenuOpen) {
+        setNavVisible(true);
+      } else if (currentY < lastScrollY.current) {
+        // Scrolling up toward the top -> show NavBar
+        setNavVisible(true);
+      } else if (currentY > lastScrollY.current && currentY > 140) {
+        // Scrolling down -> hide NavBar
+        setNavVisible(false);
+      }
+
+      lastScrollY.current = currentY;
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [mobileOpen, eventsDropdownOpen, accountMenuOpen]);
+
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/auth/session')
+      .then((res) => res.json())
+      .then((data) => {
+        if (active && data?.authenticated) {
+          setUser(data.user);
+        } else if (active) {
+          setUser(null);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [pathname]);
+
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setEventsDropdownOpen(false);
+      }
+      if (accountRef.current && !accountRef.current.contains(e.target as Node)) {
+        setAccountMenuOpen(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setEventsDropdownOpen(false);
+        setAccountMenuOpen(false);
+        setMobileOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleEsc);
+    };
+  }, []);
+
+  const handleLogout = async () => {
+    await fetch('/api/auth/session', { method: 'DELETE' });
+    setUser(null);
+    setAccountMenuOpen(false);
+    setMobileOpen(false);
+    router.push('/');
+    router.refresh();
+  };
+
+  const navItems = [
+    { label: 'Home', href: '/' },
+    { label: 'About Us', href: '/about' },
   ];
 
+  const tailItems = [
+    { label: 'Categories', href: '/categories' },
+    { label: 'Gallery', href: '/gallery' },
+    { label: 'Contact', href: '/contact' },
+  ];
+
+  const eventSubItems = [
+    {
+      label: 'Cake Thiruvila (Featured Event)',
+      href: '/events/cake-thiruvila',
+      icon: Sparkles,
+      featured: true,
+    },
+    { label: 'All Events', href: '/events', icon: Calendar, featured: false },
+    { label: 'Event Schedule', href: '/schedule', icon: Calendar, featured: false },
+    { label: 'Rules and Guidelines', href: '/rules', icon: BookOpen, featured: false },
+  ];
+
+  const isEventsActive =
+    pathname.startsWith('/events') || pathname === '/schedule' || pathname === '/rules';
+
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 text-gray-900 shadow-sm transition-all w-full max-w-full">
-      <div className="w-full max-w-full px-3 sm:px-5 md:px-6 lg:px-8 xl:px-12 2xl:px-16">
-        <div className="flex items-center justify-between h-16 sm:h-18 gap-2 md:gap-3">
-          {/* Brand Logo & Name (Always full, never truncated) */}
-          <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group py-1 flex-shrink-0 shrink-0 min-w-max">
-            <div
-              className="relative w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-full overflow-hidden p-0.5 bg-gradient-to-tr from-thezar-gold-dark via-thezar-gold to-thezar-gold-light shadow-sm flex-shrink-0 shrink-0 group-hover:scale-105 transition-transform duration-300"
-              style={{ width: '36px', height: '36px', maxWidth: '40px', maxHeight: '40px' }}
-            >
-              <img
-                src="/logo.png"
-                alt="Thezar Events Official Logo"
-                width={40}
-                height={40}
-                className="w-full h-full object-cover rounded-full"
-                style={{ width: '100%', height: '100%', maxWidth: '100%', maxHeight: '100%', display: 'block' }}
-              />
-            </div>
-            <div className="flex items-center gap-1.5 font-heading whitespace-nowrap flex-shrink-0 shrink-0 min-w-max">
-              <span className="text-sm sm:text-base md:text-lg font-black tracking-wider text-gray-950 uppercase whitespace-nowrap select-none">
-                THEZAR
-              </span>
-              <span className="text-sm sm:text-base md:text-lg font-black tracking-wider text-[#991B1B] whitespace-nowrap flex-shrink-0 shrink-0 select-none">
-                2026
-              </span>
-            </div>
-          </Link>
+    <>
+      <div
+        className={`fixed top-0 inset-x-0 z-50 w-full transition-transform duration-300 ease-out no-print ${
+          navVisible ? 'translate-y-0' : '-translate-y-full'
+        }`}
+      >
+        <AnnouncementBar text={announcementText} />
 
-          {/* Desktop & Tablet Nav Links */}
-          <nav className="hidden md:flex items-center gap-0.5 lg:gap-1.5 xl:gap-2 text-xs font-semibold">
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`px-2 lg:px-3.5 py-1.5 rounded-full transition-all text-xs font-semibold whitespace-nowrap ${
-                    isActive
-                      ? 'bg-red-50 text-[#991B1B] font-bold shadow-xs'
-                      : 'text-gray-600 hover:text-[#991B1B] hover:bg-gray-50'
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* Right Action Button: REGISTER NOW → */}
-          <div className="hidden md:flex items-center gap-1.5 lg:gap-3 flex-shrink-0">
+      <header
+        className={`w-full bg-[#65000B] text-[#F8F5EF] border-b border-[#D4A33D]/30 transition-shadow duration-300 ${
+          scrolled ? 'shadow-editorial-lg' : 'shadow-sm'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16 lg:h-[72px] gap-4">
+            {/* Left: Original THEZAR Logo */}
             <Link
-              href="/contestant/login"
-              className="px-2 lg:px-3 py-1.5 text-xs font-bold text-gray-600 hover:text-[#991B1B] transition-colors whitespace-nowrap"
+              href="/"
+              className="flex items-center gap-3 shrink-0 group focus-visible:outline-[#D4A33D]"
             >
-              Sign In
+              <div className="w-10 h-10 rounded-full overflow-hidden border border-[#D4A33D]/70 bg-[#F8F5EF] shrink-0">
+                <img
+                  src={THEZAR_BRAND.logo}
+                  alt={THEZAR_BRAND.logoAlt}
+                  width={40}
+                  height={40}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="leading-tight">
+                <span className="block font-serif text-lg sm:text-xl font-bold tracking-wider text-[#F8F5EF] group-hover:text-[#D4A33D] transition-colors">
+                  THEZAR
+                </span>
+                <span className="block text-[10px] uppercase tracking-[0.22em] text-[#D4A33D]">
+                  Events &amp; Experiences
+                </span>
+              </div>
             </Link>
-            <Link
-              href="/contestant/register"
-              className="px-3 lg:px-6 py-1.5 lg:py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-[#991B1B] hover:bg-[#B91C1C] text-white shadow-md hover:shadow-red-900/20 transition-all flex items-center gap-1.5 whitespace-nowrap flex-shrink-0"
-            >
-              <span>REGISTER NOW</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
 
-          {/* Mobile ONLY Hamburger Button */}
-          <div className="md:hidden flex items-center gap-1.5 flex-shrink-0">
-            <Link
-              href="/contestant/register"
-              className="px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#991B1B] text-white shadow-sm whitespace-nowrap"
-            >
-              Register
-            </Link>
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-1.5 rounded-lg text-gray-700 hover:text-black hover:bg-gray-100 transition-all min-w-[36px] min-h-[36px] flex items-center justify-center cursor-pointer"
-              aria-label="Toggle Navigation Menu"
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile Slide-Down Drawer */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-b border-gray-200 px-4 pt-3 pb-6 space-y-4 animate-in slide-in-from-top-4 duration-200 shadow-xl max-h-[85vh] overflow-y-auto">
-          {/* Main Navigation Links */}
-          <div className="space-y-1">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-gray-400 block px-2 pb-1">
-              Navigation
-            </span>
-            <div className="grid grid-cols-1 gap-1">
-              {navLinks.map((link) => {
-                const isActive = pathname === link.href;
+            {/* Centre: Desktop Navigation */}
+            <nav aria-label="Main Navigation" className="hidden lg:flex items-center gap-1 xl:gap-2">
+              {navItems.map((item) => {
+                const active = pathname === item.href;
                 return (
                   <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${
-                      isActive
-                        ? 'bg-red-50 text-[#991B1B] font-bold'
-                        : 'text-gray-700 hover:bg-gray-50'
+                    key={item.href}
+                    href={item.href}
+                    className={`relative px-3.5 py-2 text-sm font-medium transition-colors ${
+                      active ? 'text-[#D4A33D]' : 'text-[#F8F5EF]/90 hover:text-[#D4A33D]'
                     }`}
                   >
-                    <span>{link.name}</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-gray-400" />
+                    {item.label}
+                    {active && (
+                      <span className="absolute inset-x-3.5 bottom-0.5 h-[2px] bg-[#D4A33D]" />
+                    )}
                   </Link>
                 );
               })}
+
+              {/* Events Dropdown */}
+              <div className="relative" ref={dropdownRef}>
+                <button
+                  type="button"
+                  onClick={() => setEventsDropdownOpen((prev) => !prev)}
+                  aria-expanded={eventsDropdownOpen}
+                  aria-haspopup="true"
+                  className={`relative inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium transition-colors cursor-pointer ${
+                    isEventsActive ? 'text-[#D4A33D]' : 'text-[#F8F5EF]/90 hover:text-[#D4A33D]'
+                  }`}
+                >
+                  <span>Events</span>
+                  <ChevronDown
+                    className={`w-4 h-4 transition-transform duration-200 ${
+                      eventsDropdownOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                  {isEventsActive && (
+                    <span className="absolute inset-x-3.5 bottom-0.5 h-[2px] bg-[#D4A33D]" />
+                  )}
+                </button>
+
+                {eventsDropdownOpen && (
+                  <div className="absolute left-0 mt-2 w-72 rounded-lg bg-[#F8F5EF] text-[#292929] border border-[#D4A33D]/50 shadow-editorial-lg py-2 z-50">
+                    {eventSubItems.map((sub) => {
+                      const Icon = sub.icon;
+                      return (
+                        <Link
+                          key={sub.href}
+                          href={sub.href}
+                          className={`flex items-center gap-3 px-4 py-2.5 text-sm transition-colors ${
+                            sub.featured
+                              ? 'bg-[#65000B]/5 font-semibold text-[#65000B] hover:bg-[#65000B]/10 border-b border-[#D4A33D]/25 mb-1'
+                              : 'hover:bg-[#65000B]/5 hover:text-[#65000B]'
+                          }`}
+                        >
+                          <Icon className="w-4 h-4 text-[#D4A33D] shrink-0" />
+                          <span>{sub.label}</span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              {tailItems.map((item) => {
+                const active =
+                  item.href === '/categories'
+                    ? pathname.startsWith('/categories')
+                    : pathname === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`relative px-3.5 py-2 text-sm font-medium transition-colors ${
+                      active ? 'text-[#D4A33D]' : 'text-[#F8F5EF]/90 hover:text-[#D4A33D]'
+                    }`}
+                  >
+                    {item.label}
+                    {active && (
+                      <span className="absolute inset-x-3.5 bottom-0.5 h-[2px] bg-[#D4A33D]" />
+                    )}
+                  </Link>
+                );
+              })}
+            </nav>
+
+            {/* Right: Login / Account & Register Now */}
+            <div className="hidden lg:flex items-center gap-3 shrink-0">
+              {user ? (
+                <div className="relative" ref={accountRef}>
+                  <button
+                    type="button"
+                    onClick={() => setAccountMenuOpen((p) => !p)}
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md border border-[#D4A33D]/50 text-sm font-medium text-[#F8F5EF] hover:border-[#D4A33D] hover:text-[#D4A33D] transition-colors cursor-pointer"
+                  >
+                    <User className="w-4 h-4 text-[#D4A33D]" />
+                    <span className="max-w-[120px] truncate">{user.fullName}</span>
+                    <ChevronDown className="w-3.5 h-3.5" />
+                  </button>
+
+                  {accountMenuOpen && (
+                    <div className="absolute right-0 mt-2 w-56 rounded-lg bg-[#F8F5EF] text-[#292929] border border-[#D4A33D]/50 shadow-editorial-lg py-1.5 z-50">
+                      <Link
+                        href={user.role === 'PARTICIPANT' ? '/dashboard' : '/admin/dashboard'}
+                        className="flex items-center gap-2.5 px-4 py-2.5 text-sm hover:bg-[#65000B]/5 hover:text-[#65000B]"
+                      >
+                        <LayoutDashboard className="w-4 h-4 text-[#D4A33D]" />
+                        <span>My Dashboard</span>
+                      </Link>
+                      {user.role === 'PARTICIPANT' && (
+                        <>
+                          <Link
+                            href="/dashboard/registration"
+                            className="flex items-center gap-2.5 px-4 py-2.5 text-sm hover:bg-[#65000B]/5 hover:text-[#65000B]"
+                          >
+                            <FileText className="w-4 h-4 text-[#D4A33D]" />
+                            <span>My Registration</span>
+                          </Link>
+                          <Link
+                            href="/dashboard/pass"
+                            className="flex items-center gap-2.5 px-4 py-2.5 text-sm hover:bg-[#65000B]/5 hover:text-[#65000B]"
+                          >
+                            <Ticket className="w-4 h-4 text-[#D4A33D]" />
+                            <span>My Event Pass</span>
+                          </Link>
+                          <Link
+                            href="/dashboard/profile"
+                            className="flex items-center gap-2.5 px-4 py-2.5 text-sm hover:bg-[#65000B]/5 hover:text-[#65000B]"
+                          >
+                            <User className="w-4 h-4 text-[#D4A33D]" />
+                            <span>My Profile</span>
+                          </Link>
+                        </>
+                      )}
+                      <button
+                        type="button"
+                        onClick={handleLogout}
+                        className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm text-[#B50918] hover:bg-[#B50918]/5 border-t border-[#D4A33D]/20 mt-1 cursor-pointer"
+                      >
+                        <LogOut className="w-4 h-4" />
+                        <span>Logout</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <Link
+                  href="/login"
+                  className="px-4 py-2 text-sm font-medium text-[#F8F5EF] hover:text-[#D4A33D] transition-colors"
+                >
+                  Login
+                </Link>
+              )}
+
+              <Link
+                href="/contestant/register"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#B50918] hover:bg-[#960613] text-[#F8F5EF] text-sm font-semibold border border-[#D4A33D]/40 transition-colors shadow-sm"
+              >
+                <span>Register Now</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            {/* Mobile Controls */}
+            <div className="flex lg:hidden items-center gap-2">
+              <Link
+                href="/contestant/register"
+                className="px-3.5 py-2 rounded-md bg-[#B50918] text-[#F8F5EF] text-xs font-semibold border border-[#D4A33D]/40"
+              >
+                Register
+              </Link>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(true)}
+                aria-label="Open navigation menu"
+                aria-expanded={mobileOpen}
+                className="p-2.5 rounded-md text-[#F8F5EF] hover:bg-[#7D0C18] min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer"
+              >
+                <Menu className="w-6 h-6" />
+              </button>
             </div>
           </div>
+        </div>
+      </header>
 
-          {/* Quick Access Portals */}
-          <div className="pt-2 border-t border-gray-100 space-y-2">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-[#991B1B] block px-2">
-              Role Portals
-            </span>
-            <div className="grid grid-cols-2 gap-2">
-              <Link
-                href="/contestant/dashboard"
-                onClick={() => setMobileMenuOpen(false)}
-                className="p-2.5 bg-gray-50 rounded-xl border border-gray-200 hover:border-[#991B1B] text-center space-y-1 group transition-all"
+      {/* Mobile Off-Canvas Drawer */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+          <div
+            className="fixed inset-0 bg-black/60 backdrop-blur-xs"
+            onClick={() => setMobileOpen(false)}
+          />
+          <div className="fixed inset-y-0 right-0 w-full max-w-xs bg-[#65000B] text-[#F8F5EF] shadow-2xl flex flex-col border-l border-[#D4A33D]/40">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#D4A33D]/25">
+              <div className="flex items-center gap-2.5">
+                <img
+                  src={THEZAR_BRAND.logo}
+                  alt={THEZAR_BRAND.logoAlt}
+                  width={36}
+                  height={36}
+                  className="w-9 h-9 rounded-full object-cover border border-[#D4A33D]/70"
+                />
+                <span className="font-serif text-lg font-bold tracking-wider">THEZAR</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                aria-label="Close navigation menu"
+                className="p-2 rounded-md text-[#F8F5EF] hover:bg-[#7D0C18] min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer"
               >
-                <User className="w-3.5 h-3.5 text-[#991B1B] mx-auto group-hover:scale-110 transition-transform" />
-                <span className="block text-[11px] font-bold text-gray-800">Contestant</span>
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto px-4 py-5 space-y-1.5">
+              <Link
+                href="/"
+                className="block px-3.5 py-3 rounded-md text-sm font-medium hover:bg-[#7D0C18] min-h-[44px]"
+              >
+                Home
               </Link>
               <Link
-                href="/judge/dashboard"
-                onClick={() => setMobileMenuOpen(false)}
-                className="p-2.5 bg-gray-50 rounded-xl border border-gray-200 hover:border-[#991B1B] text-center space-y-1 group transition-all"
+                href="/about"
+                className="block px-3.5 py-3 rounded-md text-sm font-medium hover:bg-[#7D0C18] min-h-[44px]"
               >
-                <Gavel className="w-3.5 h-3.5 text-[#991B1B] mx-auto group-hover:scale-110 transition-transform" />
-                <span className="block text-[11px] font-bold text-gray-800">Jury Portal</span>
+                About Us
+              </Link>
+
+              {/* Expandable Events Menu */}
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setMobileEventsOpen((p) => !p)}
+                  className="w-full flex items-center justify-between px-3.5 py-3 rounded-md text-sm font-medium hover:bg-[#7D0C18] min-h-[44px] cursor-pointer"
+                >
+                  <span>Events</span>
+                  <ChevronDown
+                    className={`w-4 h-4 text-[#D4A33D] transition-transform ${
+                      mobileEventsOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+                {mobileEventsOpen && (
+                  <div className="pl-4 space-y-1 mt-1 border-l border-[#D4A33D]/30 ml-3">
+                    {eventSubItems.map((sub) => (
+                      <Link
+                        key={sub.href}
+                        href={sub.href}
+                        className="block px-3 py-2.5 rounded-md text-sm text-[#F8F5EF]/90 hover:text-[#D4A33D]"
+                      >
+                        {sub.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <Link
+                href="/categories"
+                className="block px-3.5 py-3 rounded-md text-sm font-medium hover:bg-[#7D0C18] min-h-[44px]"
+              >
+                Categories
               </Link>
               <Link
-                href="/operations/dashboard"
-                onClick={() => setMobileMenuOpen(false)}
-                className="p-2.5 bg-gray-50 rounded-xl border border-gray-200 hover:border-[#991B1B] text-center space-y-1 group transition-all"
+                href="/gallery"
+                className="block px-3.5 py-3 rounded-md text-sm font-medium hover:bg-[#7D0C18] min-h-[44px]"
               >
-                <Shield className="w-3.5 h-3.5 text-[#991B1B] mx-auto group-hover:scale-110 transition-transform" />
-                <span className="block text-[11px] font-bold text-gray-800">Operations</span>
+                Gallery
               </Link>
               <Link
-                href="/admin/dashboard"
-                onClick={() => setMobileMenuOpen(false)}
-                className="p-2.5 bg-gray-50 rounded-xl border border-gray-200 hover:border-[#991B1B] text-center space-y-1 group transition-all"
+                href="/faq"
+                className="block px-3.5 py-3 rounded-md text-sm font-medium hover:bg-[#7D0C18] min-h-[44px]"
               >
-                <LayoutDashboard className="w-3.5 h-3.5 text-[#991B1B] mx-auto group-hover:scale-110 transition-transform" />
-                <span className="block text-[11px] font-bold text-gray-800">Admin</span>
+                FAQ
+              </Link>
+              <Link
+                href="/contact"
+                className="block px-3.5 py-3 rounded-md text-sm font-medium hover:bg-[#7D0C18] min-h-[44px]"
+              >
+                Contact
               </Link>
             </div>
-          </div>
 
-          {/* Primary Action Buttons */}
-          <div className="pt-2 flex flex-col gap-2">
-            <Link
-              href="/contestant/register"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full text-center py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#991B1B] text-white shadow-md flex items-center justify-center gap-1.5"
-            >
-              <span>REGISTER NOW</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-            <Link
-              href="/contestant/login"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full text-center py-2 rounded-full text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200"
-            >
-              Sign In to Contestant Portal
-            </Link>
+            <div className="p-4 border-t border-[#D4A33D]/25 space-y-2.5 bg-[#470007]">
+              {user ? (
+                <>
+                  <Link
+                    href={user.role === 'PARTICIPANT' ? '/dashboard' : '/admin/dashboard'}
+                    className="w-full flex items-center justify-center gap-2 py-3 rounded-md border border-[#D4A33D]/50 text-sm font-semibold min-h-[44px]"
+                  >
+                    <LayoutDashboard className="w-4 h-4 text-[#D4A33D]" />
+                    <span>My Account ({user.fullName})</span>
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="w-full py-2.5 text-xs text-[#F8F5EF]/80 hover:text-[#D4A33D] cursor-pointer"
+                  >
+                    Logout
+                  </button>
+                </>
+              ) : (
+                <Link
+                  href="/login"
+                  className="w-full flex items-center justify-center py-3 rounded-md border border-[#D4A33D]/50 text-sm font-semibold min-h-[44px]"
+                >
+                  Login / My Account
+                </Link>
+              )}
+
+              <Link
+                href="/contestant/register"
+                className="w-full flex items-center justify-center gap-2 py-3 rounded-md bg-[#B50918] hover:bg-[#960613] text-[#F8F5EF] text-sm font-semibold min-h-[44px]"
+              >
+                <span>Register Now • ₹100</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
         </div>
       )}
-    </header>
+      </div>
+      {/* Fixed header spacer so top content is never hidden */}
+      <div className="h-[108px] sm:h-[98px] lg:h-[108px] no-print" aria-hidden="true" />
+    </>
   );
 }

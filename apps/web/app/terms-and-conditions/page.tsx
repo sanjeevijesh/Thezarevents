@@ -1,50 +1,77 @@
 import React from 'react';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { THEZAR_BRAND } from '@/lib/brand';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Terms and Conditions | THEZAR Events',
+  description: 'Official participation terms and conditions for THEZAR Events and Cake Thiruvila.',
+};
 
 export default function TermsPage() {
   return (
     <>
       <Navbar />
-
-      <main className="flex-1 py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto space-y-8">
-        <div className="space-y-3">
-          <span className="text-xs font-bold uppercase tracking-wider text-thezar-gold bg-thezar-charcoal px-3 py-1 rounded-full border border-thezar-gold/30">
-            Terms of Participation
-          </span>
-          <h1 className="text-3xl font-extrabold text-thezar-navy">Terms & Conditions</h1>
-          <p className="text-xs text-gray-500">Last updated: February 2026</p>
-        </div>
-
-        <div className="bg-white rounded-2xl shadow-card-elevated border border-gray-100 p-8 space-y-6 text-sm text-gray-700 leading-relaxed">
-          <section className="space-y-2">
-            <h2 className="text-lg font-bold text-thezar-navy">1. Agreement to Official Rules</h2>
-            <p className="text-xs text-gray-600">
-              By submitting an application for THEZAR, the contestant agrees to abide unconditionally by the competition
-              regulations, evaluation rubrics, and the decisions of the jury and Result Approver.
+      <main id="main-content" className="flex-1 bg-[#F8F5EF] text-[#292929]">
+        <section className="bg-[#65000B] text-[#F8F5EF] border-b-2 border-[#D4A33D]/50 py-12 sm:py-16">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#D4A33D]">
+              LEGAL &amp; GOVERNANCE
             </p>
-          </section>
+            <h1 className="font-serif text-3xl sm:text-5xl font-bold">Terms and Conditions</h1>
+            <p className="text-sm text-[#F8F5EF]/80">Version v1.0-2026 • Cake Thiruvila</p>
+          </div>
+        </section>
 
-          <section className="space-y-2">
-            <h2 className="text-lg font-bold text-thezar-navy">2. Contestant Code & Non-Transferability</h2>
-            <p className="text-xs text-gray-600">
-              The assigned contestant ID (e.g. THZ-2026-TVL-00001) and digital QR pass are strictly personal and
-              non-transferable. Attempting to impersonate a registered participant results in permanent disqualification.
-            </p>
-          </section>
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+          <Breadcrumbs items={[{ label: 'Terms and Conditions' }]} />
 
-          <section className="space-y-2">
-            <h2 className="text-lg font-bold text-thezar-navy">3. Grand Prize Terms</h2>
-            <p className="text-xs text-gray-600">
-              The residential house grand prize is subject to final verification of candidate eligibility, non-violation
-              of competition integrity, regulatory clear-titles, and official documentation executed by Thezar organizers.
-            </p>
-          </section>
+          <div className="bg-white rounded-xl p-6 sm:p-8 border border-[#D4A33D]/35 space-y-6 text-sm sm:text-base text-[#57534E] leading-relaxed">
+            <div className="p-3.5 rounded bg-[#F8F5EF] border border-[#D4A33D]/40 text-xs text-[#65000B]">
+              <strong>Policy Review Notice:</strong> Draft terms for Cake Thiruvila pending final
+              company sign-off prior to live payment launch.
+            </div>
+
+            <section className="space-y-2">
+              <h2 className="font-serif text-xl font-bold text-[#65000B]">1. Registration Fee</h2>
+              <p>
+                The official registration fee for Cake Thiruvila is ₹100.00 (INR). This is a
+                one-time event registration fee, not an advance payment or instalment.
+              </p>
+            </section>
+
+            <section className="space-y-2">
+              <h2 className="font-serif text-xl font-bold text-[#65000B]">2. Registration Conditions</h2>
+              <p>
+                Registration is confirmed only upon verified payment of the ₹100 registration fee
+                and subject to applicable event eligibility requirements and official guidelines.
+              </p>
+            </section>
+
+            <section className="space-y-2">
+              <h2 className="font-serif text-xl font-bold text-[#65000B]">3. Participant Responsibilities</h2>
+              <p>
+                Participants agree to provide accurate registration information, follow food safety
+                and allergen disclosure requirements, and maintain respectful conduct at the event.
+              </p>
+            </section>
+
+            <section className="space-y-2">
+              <h2 className="font-serif text-xl font-bold text-[#65000B]">4. Contact</h2>
+              <p>
+                Questions regarding these terms may be sent to{' '}
+                <a href={THEZAR_BRAND.contact.emailHref} className="text-[#65000B] underline">
+                  {THEZAR_BRAND.contact.email}
+                </a>
+                .
+              </p>
+            </section>
+          </div>
         </div>
       </main>
-
       <Footer />
     </>
   );
 }
-

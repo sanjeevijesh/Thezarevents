@@ -24,6 +24,8 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 .system_generated/
+.thezar-store.json
+*.tsbuildinfo
 
 # OS and Editor files
 .DS_Store
