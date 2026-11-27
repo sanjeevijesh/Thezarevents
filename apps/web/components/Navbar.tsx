@@ -18,7 +18,6 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { THEZAR_BRAND } from '@/lib/brand';
-import { AnnouncementBar } from './AnnouncementBar';
 
 interface SessionUser {
   userId: string;
@@ -168,7 +167,6 @@ export function Navbar({ announcementText }: NavbarProps) {
           navVisible ? 'translate-y-0' : '-translate-y-full'
         }`}
       >
-        <AnnouncementBar text={announcementText} />
 
       <header
         className={`w-full bg-[#65000B] text-[#F8F5EF] border-b border-[#D4A33D]/30 transition-shadow duration-300 ${
@@ -525,7 +523,7 @@ export function Navbar({ announcementText }: NavbarProps) {
       )}
       </div>
       {/* Fixed header spacer so top content is never hidden */}
-      <div className="h-[108px] sm:h-[98px] lg:h-[108px] no-print" aria-hidden="true" />
+      <div className="h-16 lg:h-[72px] no-print" aria-hidden="true" />
     </>
   );
 }
