@@ -135,14 +135,7 @@ export default function HomePage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
               {/* Left Editorial Content */}
               <div className="lg:col-span-6 space-y-6">
-                <div className="hero-animate stagger-1 inline-flex items-center gap-3">
-                  <span className="h-px w-8 bg-[#D4A33D]" />
-                  <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#D4A33D]">
-                    THEZAR PROUDLY PRESENTS • KOVILPATTI
-                  </p>
-                </div>
-
-                <div className="hero-animate stagger-2 space-y-2">
+                <div className="hero-animate stagger-1 space-y-2">
                   <h1
                     className="font-serif font-extrabold tracking-tight text-[#F8F5EF] leading-[1.02]"
                     style={{ fontSize: 'clamp(2.6rem, 5.2vw, 4.9rem)' }}
